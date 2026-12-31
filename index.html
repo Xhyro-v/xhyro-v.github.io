@@ -1,305 +1,547 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naufal Azhar — End-to-End Product Engineer</title>
-    
-    <!-- Google Fonts -->
+    <title>Naufal Azhar — Backend Developer | Portofolio</title>
+    <meta name="description" content="Portofolio Naufal Azhar, Backend Developer dan pelajar TJKT di SMK Bina Mandiri. Berfokus pada pengembangan API (FastAPI), sistem berbasis Python, otomasi CLI, dan manajemen basis data.">
+    <meta name="author" content="Naufal Azhar">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Naufal Azhar — Backend Developer">
+    <meta property="og:description" content="Portofolio proyek sistem backend, API, utilitas CLI Python, kompetensi teknis, dan sertifikasi Naufal Azhar.">
+    <meta property="og:locale" content="id_ID">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F6E65'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FFFFFF'%3ENA%3C/text%3E%3C/svg%3E">
+
+    <!-- Prevent theme flash before stylesheet loads -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme_preference');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts: Maksimal 2 keluarga font (Inter + JetBrains Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Devicon Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
 
-<div class="site-wrapper">
-    <!-- Top System Header -->
-    <header class="sys-header">
-        <div class="sys-status">
-            <span class="status-dot"></span> SYSTEM_ONLINE // END-TO-END PRODUCT ENGINEER
-        </div>
-        <div class="header-main">
-            <h1 class="brand-name">NAUFAL AZHAR</h1>
-            <p class="brand-tagline">Software Engineering Enthusiast & Systems Builder</p>
-        </div>
-        <div class="header-metrics">
-            <div class="metric-item">
-                <span class="metric-val">03+</span>
-                <span class="metric-lbl">CLI / WEB PROJECTS</span>
-            </div>
-            <div class="metric-item">
-                <span class="metric-val">REST</span>
-                <span class="metric-lbl">API INTEGRATION</span>
-            </div>
-            <div class="metric-item">
-                <span class="metric-val">PY/JS</span>
-                <span class="metric-lbl">CORE STACK</span>
+    <!-- Top Documentation Header Bar -->
+    <header class="top-bar">
+        <div class="container top-bar-inner">
+            <a href="#top" class="brand-mark">
+                <span class="brand-monogram" aria-hidden="true">NA</span>
+                <span class="brand-text">
+                    <span class="brand-title">Naufal Azhar</span>
+                    <span class="brand-sub">Backend Developer</span>
+                </span>
+            </a>
+
+            <nav class="top-nav" aria-label="Navigasi utama">
+                <ul>
+                    <li><a href="#about">Profil</a></li>
+                    <li><a href="#projects">Proyek</a></li>
+                    <li><a href="#stack">Keahlian</a></li>
+                    <li><a href="#certifications">Pendidikan &amp; Sertifikasi</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+
+            <div class="top-actions">
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="btn-theme"
+                    aria-label="Ubah mode tampilan"
+                    aria-pressed="false"
+                >
+                    <svg class="theme-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <span class="theme-label">Mode Gelap</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Monospaced Navigation -->
-    <nav class="sys-nav">
-        <ul>
-            <li><a href="#about"><span class="nav-num">01.</span> ABOUT</a></li>
-            <li><a href="#stack"><span class="nav-num">02.</span> STACK</a></li>
-            <li><a href="#projects"><span class="nav-num">03.</span> PROJECTS</a></li>
-            <li><a href="#certifications"><span class="nav-num">04.</span> CERTIFICATIONS</a></li>
-            <li><a href="#contact"><span class="nav-num">05.</span> CONTACT</a></li>
-        </ul>
-    </nav>
+    <div class="container page-shell" id="top">
+        <!-- Hero / Introduction Section -->
+        <section class="hero-intro" aria-labelledby="hero-heading">
+            <div class="hero-meta-row">
+                <span class="doc-badge">PORTOFOLIO TEKNIS</span>
+                <span class="hero-location">SMK Bina Mandiri · Jurusan TJKT · Indonesia</span>
+            </div>
+            <h1 id="hero-heading" class="hero-title">
+                Naufal Azhar — Backend Developer
+            </h1>
+            <p class="hero-summary">
+                Pelajar jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT) yang membangun sistem sisi server (<em>backend</em>), merancang REST API dengan Python dan FastAPI, serta mengembangkan aplikasi baris perintah (CLI) untuk pengelolaan data yang terstruktur.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">Jelajahi Proyek Utama</a>
+                <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+                <a href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub (@Xhyro-v) &nearr;</a>
+            </div>
+        </section>
 
-    <!-- Main Grid Content -->
-    <main class="main-grid">
-        <!-- Sidebar Column -->
-        <aside class="sidebar-col">
-            <!-- Profile Card -->
-            <section class="panel-card reveal" id="about">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 01 // IDENTIFIER ]</span>
-                </div>
-                <div class="profile-container">
-                    <div class="profile-frame">
-                        <img src="assets/NaufalAzhar.jpg" alt="Foto Profil Naufal Azhar" class="profile-avatar">
-                    </div>
-                    <div class="profile-meta">
-                        <h2 class="profile-title">Naufal Azhar</h2>
-                        <span class="badge-role">TKJT STUDENT</span>
-                    </div>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <span class="info-key">INSTITUTION</span>
-                            <span class="info-val">SMK Bina Mandiri</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-key">ROLE</span>
-                            <span class="info-val">End-to-End Product Engineer</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-key">LOCATION</span>
-                            <span class="info-val">Indonesia</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Bio Overview -->
-            <section class="panel-card reveal">
-                <div class="panel-header">
-                    <span class="panel-tag">[ LOG // EXECUTIVE_SUMMARY ]</span>
-                </div>
-                <div class="bio-content">
-                    <p>
-                        Pelajar jurusan TJKT (Teknik Jaringan Komputer dan Telekomunikasi).
-                    <p class="highlight-quote">
-                        "Build pragmatic software to solve high-friction real-world problems."
-                    </p>
-                    <div class="focus-bullets">
-                        <div class="bullet-item"><span class="bullet-prefix">&gt;</span> CLI Automation & Utility Tools</div>
-                        <div class="bullet-item"><span class="bullet-prefix">&gt;</span> API Architectures & Documentation</div>
-                        <div class="bullet-item"><span class="bullet-prefix">&gt;</span> Data Tracking & Financial Logic</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Social Links Panel -->
-            <section class="panel-card reveal">
-                <div class="panel-header">
-                    <span class="panel-tag">[ CONNECT // NETWORK ]</span>
-                </div>
-                <div class="link-grid">
-                    <a href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <i class="devicon-github-original"></i>
-                        <span>GitHub</span>
-                        <span class="arrow">&rarr;</span>
-                    </a>
-                    <a href="https://linkedin.com/in/Naufal Azhar" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <i class="devicon-linkedin-plain"></i>
-                        <span>LinkedIn</span>
-                        <span class="arrow">&rarr;</span>
-                    </a>
-                    <a href="https://www.dicoding.com/users/naufal_azhar1231" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <span class="icon-text">DC</span>
-                        <span>Dicoding Profile</span>
-                        <span class="arrow">&rarr;</span>
-                    </a>
-                </div>
-            </section>
-        </aside>
-
-        <!-- Main Content Column -->
-        <div class="content-col">
-            
-            <!-- Tech Stack Section -->
-            <section class="panel-card reveal" id="stack">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 02 // TECHNICAL_STACK ]</span>
-                    <h2 class="section-heading">ENGINEERING TOOLKIT</h2>
-                </div>
-                <div class="tech-grid">
-                    <div class="tech-card"><i class="devicon-python-plain"></i><span>Python</span></div>
-                    <div class="tech-card"><i class="devicon-fastapi-plain"></i><span>FastAPI</span></div>
-                    <div class="tech-card"><i class="devicon-javascript-plain"></i><span>JavaScript</span></div>
-                    <div class="tech-card"><i class="devicon-html5-plain"></i><span>HTML5</span></div>
-                    <div class="tech-card"><i class="devicon-css3-plain"></i><span>CSS3</span></div>
-                    <div class="tech-card"><i class="devicon-sqlite-plain"></i><span>SQLite</span></div>
-                    <div class="tech-card"><i class="devicon-postgresql-plain"></i><span>PostgreSQL</span></div>
-                    <div class="tech-card"><i class="devicon-git-plain"></i><span>Git</span></div>
-                    <div class="tech-card"><i class="devicon-github-original"></i><span>GitHub</span></div>
-                    <div class="tech-card"><i class="devicon-railway-plain"></i><span>Railway</span></div>
-                    <div class="tech-card"><i class="devicon-netlify-plain"></i><span>Netlify</span></div>
-                </div>
-            </section>
-
-            <!-- Projects Section -->
-            <section class="panel-card reveal" id="projects">
-                <div class="panel-header flex-between">
-                    <div>
-                        <span class="panel-tag">[ 03 // REPOSITORIES ]</span>
-                        <h2 class="section-heading">FEATURED PROJECTS</h2>
-                    </div>
-                    <button id="btn-add-project" class="btn-action">+ ADD PROJECT</button>
-                </div>
-
-                <!-- Container tempat project dimuat secara dinamis -->
-                <div id="project-container" class="project-grid"></div>
-            </section>
-
-            <!-- Certifications Section -->
-            <section class="panel-card reveal" id="certifications">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 04 // CERTIFICATIONS ]</span>
-                    <h2 class="section-heading">VERIFIED CREDENTIALS</h2>
-                </div>
-                <div class="cert-grid">
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Course-Web-Dicoding-0.png" alt="Sertifikat Web Dicoding" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">DICODING ACADEMY • 2026</span>
-                            <h3 class="cert-title">Web Development</h3>
-                            <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
+        <!-- Two-Column Technical Documentation Layout -->
+        <div class="doc-layout">
+            <!-- Sidebar Column (Sticky on Desktop) -->
+            <aside class="doc-sidebar" aria-label="Ringkasan profil dan daftar isi">
+                <div class="sidebar-card" id="about-card">
+                    <div class="profile-header">
+                        <img
+                            src="assets/NaufalAzhar.jpg"
+                            alt="Foto profil Naufal Azhar"
+                            width="354"
+                            height="424"
+                            class="profile-photo"
+                        >
+                        <div class="profile-identity">
+                            <h2 class="profile-name">Naufal Azhar</h2>
+                            <p class="profile-role">Backend Developer</p>
+                            <p class="profile-school">Pelajar TJKT — SMK Bina Mandiri</p>
                         </div>
                     </div>
 
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Course-Python-Dicoding-0.png" alt="Sertifikat Python Dicoding" class="cert-img">
+                    <dl class="meta-list">
+                        <div class="meta-row">
+                            <dt>Fokus Utama</dt>
+                            <dd>Backend API, Logika Data &amp; CLI</dd>
                         </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">DICODING ACADEMY • 2025</span>
-                            <h3 class="cert-title">Python Fundamental</h3>
-                            <a href="https://www.dicoding.com/certificates/2VX35Q0O3PYQ" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
+                        <div class="meta-row">
+                            <dt>Bahasa Inti</dt>
+                            <dd>Python, JavaScript, SQL</dd>
+                        </div>
+                        <div class="meta-row">
+                            <dt>Institusi</dt>
+                            <dd>SMK Bina Mandiri</dd>
+                        </div>
+                        <div class="meta-row">
+                            <dt>Domisili</dt>
+                            <dd>Indonesia</dd>
+                        </div>
+                    </dl>
+
+                    <div class="sidebar-links">
+                        <a href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+                            <span>GitHub</span>
+                            <span class="mono-hint">Xhyro-v &nearr;</span>
+                        </a>
+                        <a href="https://linkedin.com/in/Naufal%20Azhar" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+                            <span>LinkedIn</span>
+                            <span class="mono-hint">Profil &nearr;</span>
+                        </a>
+                        <a href="https://www.dicoding.com/users/naufal_azhar1231" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+                            <span>Dicoding</span>
+                            <span class="mono-hint">naufal_azhar1231 &nearr;</span>
+                        </a>
+                        <a href="mailto:naufal.azhar.dev@gmail.com" class="sidebar-link">
+                            <span>Email</span>
+                            <span class="mono-hint">Kirim pesan &rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Document Outline / TOC -->
+                <nav class="sidebar-toc" aria-label="Daftar isi halaman">
+                    <p class="toc-heading">DAFTAR ISI</p>
+                    <ol class="toc-list">
+                        <li><a href="#about">01. Profil &amp; Pendekatan</a></li>
+                        <li><a href="#projects">02. Proyek Utama</a></li>
+                        <li><a href="#stack">03. Keahlian Teknis</a></li>
+                        <li><a href="#certifications">04. Pendidikan &amp; Sertifikasi</a></li>
+                        <li><a href="#contact">05. Kontak</a></li>
+                    </ol>
+                </nav>
+            </aside>
+
+            <!-- Main Documentation Content -->
+            <main id="main-content" class="doc-content">
+                <!-- 01. About & Engineering Approach -->
+                <section class="doc-section reveal" id="about" aria-labelledby="heading-about">
+                    <div class="section-header">
+                        <span class="section-index">01 / PROFIL</span>
+                        <h2 id="heading-about" class="section-title">Tentang &amp; Pendekatan Rekayasa</h2>
+                    </div>
+
+                    <div class="about-body">
+                        <p>
+                            Saya adalah pelajar jurusan <strong>TJKT (Teknik Jaringan Komputer dan Telekomunikasi)</strong> di <strong>SMK Bina Mandiri</strong> yang mendalami pengembangan perangkat lunak di sisi server (<em>backend engineering</em>). Bagi saya, perangkat lunak yang baik dimulai dari struktur data yang rapi, alur kerja yang jelas, dan logika program yang dapat dipertanggungjawabkan.
+                        </p>
+                        <blockquote class="principle-quote">
+                            "Build pragmatic software to solve high-friction real-world problems."
+                        </blockquote>
+
+                        <div class="focus-columns">
+                            <div class="focus-item">
+                                <h3 class="focus-title">CLI Automation &amp; Utility Tools</h3>
+                                <p class="focus-desc">
+                                    Membangun program berbasis baris perintah dengan Python untuk mengotomatisasi pencatatan dan perhitungan data secara konsisten.
+                                </p>
+                            </div>
+                            <div class="focus-item">
+                                <h3 class="focus-title">API Architectures &amp; Documentation</h3>
+                                <p class="focus-desc">
+                                    Merancang endpoint REST API, autentikasi pengguna, serta pemisahan peran (<em>role management</em>) menggunakan FastAPI dan JWT.
+                                </p>
+                            </div>
+                            <div class="focus-item">
+                                <h3 class="focus-title">Data Tracking &amp; Financial Logic</h3>
+                                <p class="focus-desc">
+                                    Mengolah data relasional maupun respons API eksternal untuk pelacakan status laporan, penilaian siswa, dan analisis harga pasar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 02. Projects (Primary Priority) -->
+                <section class="doc-section reveal" id="projects" aria-labelledby="heading-projects">
+                    <div class="section-header section-header-row">
+                        <div>
+                            <span class="section-index">02 / PROYEK UTAMA</span>
+                            <h2 id="heading-projects" class="section-title">Studi Kasus &amp; Implementasi Sistem</h2>
+                            <p class="section-lead">
+                                Setiap proyek disusun dengan dua tingkat penjelasan: <strong>Ringkasan</strong> untuk gambaran masalah dan fungsi, serta <strong>Detail Teknis</strong> untuk meninjau arsitektur dan keputusan implementasi.
+                            </p>
+                        </div>
+                        <div class="section-actions">
+                            <button type="button" id="btn-add-project" class="btn btn-secondary btn-sm">+ Tambah Proyek</button>
                         </div>
                     </div>
 
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Sololearn-Naufal.png" alt="Sertifikat Python SoloLearn" class="cert-img">
+                    <!-- Filter bar sederhana -->
+                    <div class="project-filter-bar" role="group" aria-label="Filter kategori proyek">
+                        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Semua</button>
+                        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web / API</button>
+                        <button type="button" class="filter-btn" data-filter="cli" aria-pressed="false">CLI Systems</button>
+                    </div>
+
+                    <!-- Dynamic Project Container (populated from JS/main.js + localStorage) -->
+                    <div id="project-container" class="project-list" aria-live="polite"></div>
+                </section>
+
+                <!-- 03. Skills / Tech Stack -->
+                <section class="doc-section reveal" id="stack" aria-labelledby="heading-stack">
+                    <div class="section-header">
+                        <span class="section-index">03 / KEAHLIAN TEKNIS</span>
+                        <h2 id="heading-stack" class="section-title">Teknologi &amp; Alat Kerja</h2>
+                        <p class="section-lead">
+                            Teknologi berikut dikelompokkan berdasarkan perannya dalam pengembangan sistem, mengacu pada implementasi proyek dan pembelajaran terverifikasi.
+                        </p>
+                    </div>
+
+                    <div class="stack-groups">
+                        <div class="stack-group">
+                            <h3 class="stack-group-title">Programming Languages</h3>
+                            <ul class="stack-list">
+                                <li>
+                                    <span class="stack-name">Python</span>
+                                    <span class="stack-context">Bahasa utama untuk API FastAPI, logika data, dan utilitas CLI</span>
+                                </li>
+                                <li>
+                                    <span class="stack-name">JavaScript</span>
+                                    <span class="stack-context">Interaksi sisi klien dan manipulasi DOM</span>
+                                </li>
+                                <li>
+                                    <span class="stack-name">HTML5 &amp; CSS3</span>
+                                    <span class="stack-context">Struktur antarmuka web semantik dan tata letak responsif</span>
+                                </li>
+                            </ul>
                         </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">SOLOLEARN • 2025</span>
-                            <h3 class="cert-title">Python Developer</h3>
-                            <a href="https://api2.sololearn.com/v2/certificates/CC-77NHTE87/image/png?t=639042397936649110" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
+
+                        <div class="stack-group">
+                            <h3 class="stack-group-title">Backend &amp; API</h3>
+                            <ul class="stack-list">
+                                <li>
+                                    <span class="stack-name">FastAPI</span>
+                                    <span class="stack-context">Framework backend Python pada proyek aplikasi web Desa Kita</span>
+                                </li>
+                                <li>
+                                    <span class="stack-name">REST API &amp; JWT Auth</span>
+                                    <span class="stack-context">Integrasi data eksternal dan autentikasi token pada Mini Market Insight</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="stack-group">
+                            <h3 class="stack-group-title">Databases</h3>
+                            <ul class="stack-list">
+                                <li>
+                                    <span class="stack-name">SQLite</span>
+                                    <span class="stack-context">Penyimpanan data relasional ringan pada aplikasi web</span>
+                                </li>
+                                <li>
+                                    <span class="stack-name">PostgreSQL</span>
+                                    <span class="stack-context">Basis data relasional untuk kebutuhan aplikasi skala terstruktur</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="stack-group">
+                            <h3 class="stack-group-title">Infrastructure &amp; Tools</h3>
+                            <ul class="stack-list">
+                                <li>
+                                    <span class="stack-name">Git &amp; GitHub</span>
+                                    <span class="stack-context">Kontrol versi kode dan dokumentasi repositori proyek</span>
+                                </li>
+                                <li>
+                                    <span class="stack-name">Railway &amp; Netlify</span>
+                                    <span class="stack-context">Platform deployment untuk layanan backend dan situs statis</span>
+                                </li>
+                            </ul>
                         </div>
                     </div>
-    
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Course-JavaScript-Dicoding.png" alt="Sertifikat JavaScript Dicoding" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">DICODING ACADEMY • 2026</span>
-                            <h3 class="cert-title">JavaScript Fundamental</h3>
-                            <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
-                        </div>
+                </section>
+
+                <!-- 04. Education, Learning Timeline & Certifications -->
+                <section class="doc-section reveal" id="certifications" aria-labelledby="heading-certs">
+                    <div class="section-header">
+                        <span class="section-index">04 / PENDIDIKAN &amp; SERTIFIKASI</span>
+                        <h2 id="heading-certs" class="section-title">Jejak Akademik &amp; Kredensial</h2>
+                        <p class="section-lead">
+                            Latar belakang pendidikan formal serta sertifikasi pembelajaran terstruktur yang mendukung kompetensi pemrograman backend dan web.
+                        </p>
                     </div>
-                </div>
-            </section>
 
-            <!-- Contact Section -->
-            <section class="panel-card reveal" id="contact">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 05 // TRANSMISSION ]</span>
-                    <h2 class="section-heading">DIRECT CONTACT</h2>
-                </div>
-                <p class="contact-desc">Terbuka untuk kolaborasi project, pengembangan sistem, maupun diskusi software & network engineering.</p>
-                <div class="contact-grid">
-                    <a href="mailto:naufal.azhar.dev@gmail.com?subject=Kerja%20Sama&body=Halo%20saya%20tertarik%20menjalin%20kerja%20sama%20dengan%20anda" class="contact-card">
-                        <div class="contact-info">
-                            <span class="contact-lbl">EMAIL</span>
-                            <span class="contact-val">naufal.azhar.dev@gmail.com</span>
-                        </div>
-                        <span class="btn-icon">&rarr;</span>
-                    </a>
-                    <a href="https://wa.me/6283867884439?text=Halo%20saya%20tertarik%20menjalin%20kerja%20sama%20dengan%20anda" target="_blank" rel="noopener noreferrer" class="contact-card">
-                        <div class="contact-info">
-                            <span class="contact-lbl">WHATSAPP</span>
-                            <span class="contact-val">+62 838-6788-4439</span>
-                        </div>
-                        <span class="btn-icon">&rarr;</span>
-                    </a>
-                </div>
-            </section>
+                    <!-- Minimalist Vertical Timeline -->
+                    <ol class="timeline" aria-label="Riwayat pendidikan dan pembelajaran">
+                        <li class="timeline-item">
+                            <div class="timeline-marker" aria-hidden="true"></div>
+                            <div class="timeline-meta">Pendidikan Menengah Kejuruan · Aktif</div>
+                            <h3 class="timeline-title">SMK Bina Mandiri — Teknik Jaringan Komputer &amp; Telekomunikasi (TJKT)</h3>
+                            <p class="timeline-desc">
+                                Mempelajari dasar jaringan komputer dan sistem, disertai eksplorasi mandiri di bidang rekayasa perangkat lunak backend (Python, FastAPI, CLI, dan basis data).
+                            </p>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="timeline-marker" aria-hidden="true"></div>
+                            <div class="timeline-meta">2026 · Dicoding Academy</div>
+                            <h3 class="timeline-title">Web Development &amp; JavaScript Fundamental</h3>
+                            <p class="timeline-desc">
+                                Menyelesaikan kelas penguasaan dasar pengembangan web dan pemrograman JavaScript untuk melengkapi pemahaman antarmuka klien.
+                            </p>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="timeline-marker" aria-hidden="true"></div>
+                            <div class="timeline-meta">2025 · Dicoding Academy &amp; SoloLearn</div>
+                            <h3 class="timeline-title">Python Fundamental &amp; Python Developer</h3>
+                            <p class="timeline-desc">
+                                Memperkuat fondasi sintaks, struktur data, logika pemrograman, serta pembangunan utilitas CLI menggunakan Python.
+                            </p>
+                        </li>
+                    </ol>
 
+                    <!-- Verified Credentials Grid -->
+                    <div class="cert-subheading-wrap">
+                        <h3 class="subsection-title">Sertifikat Terverifikasi</h3>
+                    </div>
+                    <div class="cert-grid">
+                        <article class="cert-card">
+                            <div class="cert-media">
+                                <img
+                                    src="assets/Course-Web-Dicoding-0.png"
+                                    alt="Sertifikat Web Development dari Dicoding Academy tahun 2026"
+                                    width="3508"
+                                    height="2481"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="cert-img"
+                                >
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-issuer">DICODING ACADEMY · 2026</span>
+                                <h4 class="cert-title">Web Development</h4>
+                                <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" class="text-link">
+                                    Verifikasi Sertifikat &nearr;
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="cert-card">
+                            <div class="cert-media">
+                                <img
+                                    src="assets/Course-Python-Dicoding-0.png"
+                                    alt="Sertifikat Python Fundamental dari Dicoding Academy tahun 2025"
+                                    width="3508"
+                                    height="2481"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="cert-img"
+                                >
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-issuer">DICODING ACADEMY · 2025</span>
+                                <h4 class="cert-title">Python Fundamental</h4>
+                                <a href="https://www.dicoding.com/certificates/2VX35Q0O3PYQ" target="_blank" rel="noopener noreferrer" class="text-link">
+                                    Verifikasi Sertifikat &nearr;
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="cert-card">
+                            <div class="cert-media">
+                                <img
+                                    src="assets/Sololearn-Naufal.png"
+                                    alt="Sertifikat Python Developer dari SoloLearn tahun 2025"
+                                    width="1754"
+                                    height="1238"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="cert-img"
+                                >
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-issuer">SOLOLEARN · 2025</span>
+                                <h4 class="cert-title">Python Developer</h4>
+                                <a href="https://api2.sololearn.com/v2/certificates/CC-77NHTE87/image/png?t=639042397936649110" target="_blank" rel="noopener noreferrer" class="text-link">
+                                    Verifikasi Sertifikat &nearr;
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="cert-card">
+                            <div class="cert-media">
+                                <img
+                                    src="assets/Course-JavaScript-Dicoding.png"
+                                    alt="Sertifikat JavaScript Fundamental dari Dicoding Academy tahun 2026"
+                                    width="1754"
+                                    height="1241"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="cert-img"
+                                >
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-issuer">DICODING ACADEMY · 2026</span>
+                                <h4 class="cert-title">JavaScript Fundamental</h4>
+                                <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" class="text-link">
+                                    Verifikasi Sertifikat &nearr;
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 05. Contact -->
+                <section class="doc-section reveal" id="contact" aria-labelledby="heading-contact">
+                    <div class="section-header">
+                        <span class="section-index">05 / KONTAK</span>
+                        <h2 id="heading-contact" class="section-title">Jalur Komunikasi</h2>
+                        <p class="section-lead">
+                            Terbuka untuk kesempatan PKL/magang, kolaborasi proyek perangkat lunak, maupun diskusi teknis terkait pengembangan backend dan jaringan.
+                        </p>
+                    </div>
+
+                    <div class="contact-grid">
+                        <a href="mailto:naufal.azhar.dev@gmail.com?subject=Kerja%20Sama&body=Halo%20saya%20tertarik%20menjalin%20kerja%20sama%20dengan%20anda" class="contact-card">
+                            <div>
+                                <span class="contact-lbl">EMAIL</span>
+                                <span class="contact-val">naufal.azhar.dev@gmail.com</span>
+                            </div>
+                            <span class="contact-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+
+                        <a href="https://wa.me/6283867884439?text=Halo%20saya%20tertarik%20menjalin%20kerja%20sama%20dengan%20anda" target="_blank" rel="noopener noreferrer" class="contact-card">
+                            <div>
+                                <span class="contact-lbl">WHATSAPP</span>
+                                <span class="contact-val">+62 838-6788-4439</span>
+                            </div>
+                            <span class="contact-arrow" aria-hidden="true">&nearr;</span>
+                        </a>
+
+                        <a href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer" class="contact-card">
+                            <div>
+                                <span class="contact-lbl">GITHUB</span>
+                                <span class="contact-val">github.com/Xhyro-v</span>
+                            </div>
+                            <span class="contact-arrow" aria-hidden="true">&nearr;</span>
+                        </a>
+
+                        <a href="https://linkedin.com/in/Naufal%20Azhar" target="_blank" rel="noopener noreferrer" class="contact-card">
+                            <div>
+                                <span class="contact-lbl">LINKEDIN</span>
+                                <span class="contact-val">Naufal Azhar</span>
+                            </div>
+                            <span class="contact-arrow" aria-hidden="true">&nearr;</span>
+                        </a>
+                    </div>
+                </section>
+            </main>
         </div>
-    </main>
 
-    <!-- Modal Form Tambah Project Baru -->
-    <div id="project-modal" class="modal-backdrop hidden">
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>&copy; Naufal Azhar — Portofolio Backend Developer</p>
+            <p class="footer-meta">Dibangun dengan HTML, CSS, dan JavaScript statis.</p>
+        </footer>
+    </div>
+
+    <!-- Modal Form Tambah Project Baru (mempertahankan fitur localStorage yang ada) -->
+    <div
+        id="project-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+    >
         <div class="modal-box">
             <div class="modal-header">
-                <h3>[ ADD NEW PROJECT ]</h3>
-                <button id="close-modal" class="btn-close">&times;</button>
+                <h3 id="modal-title">Tambah Proyek ke Daftar Lokal</h3>
+                <button type="button" id="close-modal" class="btn-close" aria-label="Tutup jendela">&times;</button>
             </div>
+            <p class="modal-note">
+                Data proyek baru disimpan pada <code>localStorage</code> peramban Anda untuk pratinjau cepat.
+            </p>
             <form id="project-form" class="modal-form">
                 <div class="form-group">
-                    <label>Judul Project</label>
-                    <input type="text" id="p-title" placeholder="Nama Project..." required>
+                    <label for="p-title">Judul Proyek</label>
+                    <input type="text" id="p-title" placeholder="Contoh: Layanan Inventaris API" required>
                 </div>
                 <div class="form-group">
-                    <label>Kategori / Type</label>
-                    <input type="text" id="p-category" placeholder="Contoh: WEB APP / FASTAPI" required>
+                    <label for="p-category">Kategori / Jenis Sistem</label>
+                    <input type="text" id="p-category" placeholder="Contoh: WEB APPLICATION / FASTAPI" required>
                 </div>
                 <div class="form-group">
-                    <label>Deskripsi Singkat</label>
-                    <textarea id="p-desc" placeholder="Penjelasan singkat solusi..." required></textarea>
+                    <label for="p-desc">Ringkasan Masalah &amp; Tujuan Sistem</label>
+                    <textarea id="p-desc" rows="3" placeholder="Jelaskan masalah yang diselesaikan dan fungsi utamanya..." required></textarea>
                 </div>
                 <div class="form-group">
-                    <label>Fitur Utama (Pisahkan dengan koma)</label>
-                    <input type="text" id="p-features" placeholder="Auth JWT, Multi Role Dashboard, Realtime Tracking">
+                    <label for="p-features">Fungsi Utama (pisahkan dengan koma)</label>
+                    <input type="text" id="p-features" placeholder="Auth JWT, Manajemen Role, Pelacakan Status">
                 </div>
                 <div class="form-group">
-                    <label>Tech Stack Tags (Pisahkan dengan koma)</label>
-                    <input type="text" id="p-tags" placeholder="Python, SQLite, JavaScript">
+                    <label for="p-tags">Teknologi (pisahkan dengan koma)</label>
+                    <input type="text" id="p-tags" placeholder="Python, FastAPI, SQLite">
                 </div>
                 <div class="form-group">
-                    <label>Link Repository GitHub / Demo</label>
+                    <label for="p-link">Link Repositori GitHub / Demo</label>
                     <input type="url" id="p-link" placeholder="https://github.com/..." required>
                 </div>
                 <div class="modal-actions">
-                    <button type="button" id="btn-cancel" class="btn-secondary">Batal</button>
-                    <button type="submit" class="btn-primary">Simpan Project</button>
+                    <button type="button" id="btn-cancel" class="btn btn-secondary">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Proyek</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="sys-footer">
-        <div class="footer-inner">
-            <span>&copy; NAUFAL AZHAR — ALL SYSTEM RIGHTS RESERVED</span>
-            <span class="foot-tech">ENGINEERED WITH HTML / CSS / JS</span>
-        </div>
-    </footer>
-</div>
-
-<script src="JS/main.js"></script>
+    <script src="JS/main.js"></script>
 </body>
 </html>
