@@ -1,305 +1,265 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naufal Azhar — End-to-End Product Engineer</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Devicon Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naufal Azhar — Backend Developer &amp; Competitive Programmer</title>
+<meta name="description" content="Portfolio of Naufal Azhar, backend developer and competitive programmer. Projects, verified credentials, skill stack, and interactive limit order book and Monte Carlo demos.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naufal Azhar — Backend Developer &amp; Competitive Programmer">
+<meta property="og:description" content="Portfolio of Naufal Azhar, backend developer and competitive programmer. Projects, verified credentials, skill stack, and interactive limit order book and Monte Carlo demos.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+(function () {
+  var d = document.documentElement, t = "light", l = "en";
+  var q = null, st = null, sl = null;
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  try {
+    st = localStorage.getItem("theme");
+    sl = localStorage.getItem("lang");
+  } catch (e) {}
+  if (st === "light" || st === "dark") t = st;
+  else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+  if (q === "en" || q === "id") l = q;
+  else if (sl === "en" || sl === "id") l = sl;
+  else {
+    var nav = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < nav.length; i++) {
+      if (/^(id|in)\b/i.test(nav[i])) { l = "id"; break; }
+    }
+  }
+  d.setAttribute("data-theme", t);
+  d.setAttribute("data-lang", l);
+  d.lang = l;
+})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+<noscript>
+<style>
+.controls,.role-row,#role-focus,.submit-row,.toggle,#demos button,#demos input{display:none!important}
+.project-body[hidden]{display:block!important}
+</style>
+</noscript>
 </head>
 <body>
-
-<div class="site-wrapper">
-    <!-- Top System Header -->
-    <header class="sys-header">
-        <div class="sys-status">
-            <span class="status-dot"></span> SYSTEM_ONLINE // END-TO-END PRODUCT ENGINEER
-        </div>
-        <div class="header-main">
-            <h1 class="brand-name">NAUFAL AZHAR</h1>
-            <p class="brand-tagline">Software Engineering Enthusiast & Systems Builder</p>
-        </div>
-        <div class="header-metrics">
-            <div class="metric-item">
-                <span class="metric-val">03+</span>
-                <span class="metric-lbl">CLI / WEB PROJECTS</span>
-            </div>
-            <div class="metric-item">
-                <span class="metric-val">REST</span>
-                <span class="metric-lbl">API INTEGRATION</span>
-            </div>
-            <div class="metric-item">
-                <span class="metric-val">PY/JS</span>
-                <span class="metric-lbl">CORE STACK</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Monospaced Navigation -->
-    <nav class="sys-nav">
-        <ul>
-            <li><a href="#about"><span class="nav-num">01.</span> ABOUT</a></li>
-            <li><a href="#stack"><span class="nav-num">02.</span> STACK</a></li>
-            <li><a href="#projects"><span class="nav-num">03.</span> PROJECTS</a></li>
-            <li><a href="#certifications"><span class="nav-num">04.</span> CERTIFICATIONS</a></li>
-            <li><a href="#contact"><span class="nav-num">05.</span> CONTACT</a></li>
-        </ul>
-    </nav>
-
-    <!-- Main Grid Content -->
-    <main class="main-grid">
-        <!-- Sidebar Column -->
-        <aside class="sidebar-col">
-            <!-- Profile Card -->
-            <section class="panel-card reveal" id="about">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 01 // IDENTIFIER ]</span>
-                </div>
-                <div class="profile-container">
-                    <div class="profile-frame">
-                        <img src="assets/NaufalAzhar.jpg" alt="Foto Profil Naufal Azhar" class="profile-avatar">
-                    </div>
-                    <div class="profile-meta">
-                        <h2 class="profile-title">Naufal Azhar</h2>
-                        <span class="badge-role">TKJT STUDENT</span>
-                    </div>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <span class="info-key">INSTITUTION</span>
-                            <span class="info-val">SMK Bina Mandiri</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-key">ROLE</span>
-                            <span class="info-val">End-to-End Product Engineer</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-key">LOCATION</span>
-                            <span class="info-val">Indonesia</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Bio Overview -->
-            <section class="panel-card reveal">
-                <div class="panel-header">
-                    <span class="panel-tag">[ LOG // EXECUTIVE_SUMMARY ]</span>
-                </div>
-                <div class="bio-content">
-                    <p>
-                        Pelajar jurusan TJKT (Teknik Jaringan Komputer dan Telekomunikasi).
-                    <p class="highlight-quote">
-                        "Build pragmatic software to solve high-friction real-world problems."
-                    </p>
-                    <div class="focus-bullets">
-                        <div class="bullet-item"><span class="bullet-prefix">&gt;</span> CLI Automation & Utility Tools</div>
-                        <div class="bullet-item"><span class="bullet-prefix">&gt;</span> API Architectures & Documentation</div>
-                        <div class="bullet-item"><span class="bullet-prefix">&gt;</span> Data Tracking & Financial Logic</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Social Links Panel -->
-            <section class="panel-card reveal">
-                <div class="panel-header">
-                    <span class="panel-tag">[ CONNECT // NETWORK ]</span>
-                </div>
-                <div class="link-grid">
-                    <a href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <i class="devicon-github-original"></i>
-                        <span>GitHub</span>
-                        <span class="arrow">&rarr;</span>
-                    </a>
-                    <a href="https://linkedin.com/in/Naufal Azhar" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <i class="devicon-linkedin-plain"></i>
-                        <span>LinkedIn</span>
-                        <span class="arrow">&rarr;</span>
-                    </a>
-                    <a href="https://www.dicoding.com/users/naufal_azhar1231" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <span class="icon-text">DC</span>
-                        <span>Dicoding Profile</span>
-                        <span class="arrow">&rarr;</span>
-                    </a>
-                </div>
-            </section>
-        </aside>
-
-        <!-- Main Content Column -->
-        <div class="content-col">
-            
-            <!-- Tech Stack Section -->
-            <section class="panel-card reveal" id="stack">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 02 // TECHNICAL_STACK ]</span>
-                    <h2 class="section-heading">ENGINEERING TOOLKIT</h2>
-                </div>
-                <div class="tech-grid">
-                    <div class="tech-card"><i class="devicon-python-plain"></i><span>Python</span></div>
-                    <div class="tech-card"><i class="devicon-fastapi-plain"></i><span>FastAPI</span></div>
-                    <div class="tech-card"><i class="devicon-javascript-plain"></i><span>JavaScript</span></div>
-                    <div class="tech-card"><i class="devicon-html5-plain"></i><span>HTML5</span></div>
-                    <div class="tech-card"><i class="devicon-css3-plain"></i><span>CSS3</span></div>
-                    <div class="tech-card"><i class="devicon-sqlite-plain"></i><span>SQLite</span></div>
-                    <div class="tech-card"><i class="devicon-postgresql-plain"></i><span>PostgreSQL</span></div>
-                    <div class="tech-card"><i class="devicon-git-plain"></i><span>Git</span></div>
-                    <div class="tech-card"><i class="devicon-github-original"></i><span>GitHub</span></div>
-                    <div class="tech-card"><i class="devicon-railway-plain"></i><span>Railway</span></div>
-                    <div class="tech-card"><i class="devicon-netlify-plain"></i><span>Netlify</span></div>
-                </div>
-            </section>
-
-            <!-- Projects Section -->
-            <section class="panel-card reveal" id="projects">
-                <div class="panel-header flex-between">
-                    <div>
-                        <span class="panel-tag">[ 03 // REPOSITORIES ]</span>
-                        <h2 class="section-heading">FEATURED PROJECTS</h2>
-                    </div>
-                    <button id="btn-add-project" class="btn-action">+ ADD PROJECT</button>
-                </div>
-
-                <!-- Container tempat project dimuat secara dinamis -->
-                <div id="project-container" class="project-grid"></div>
-            </section>
-
-            <!-- Certifications Section -->
-            <section class="panel-card reveal" id="certifications">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 04 // CERTIFICATIONS ]</span>
-                    <h2 class="section-heading">VERIFIED CREDENTIALS</h2>
-                </div>
-                <div class="cert-grid">
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Course-Web-Dicoding-0.png" alt="Sertifikat Web Dicoding" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">DICODING ACADEMY • 2026</span>
-                            <h3 class="cert-title">Web Development</h3>
-                            <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Course-Python-Dicoding-0.png" alt="Sertifikat Python Dicoding" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">DICODING ACADEMY • 2025</span>
-                            <h3 class="cert-title">Python Fundamental</h3>
-                            <a href="https://www.dicoding.com/certificates/2VX35Q0O3PYQ" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Sololearn-Naufal.png" alt="Sertifikat Python SoloLearn" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">SOLOLEARN • 2025</span>
-                            <h3 class="cert-title">Python Developer</h3>
-                            <a href="https://api2.sololearn.com/v2/certificates/CC-77NHTE87/image/png?t=639042397936649110" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
-                        </div>
-                    </div>
-    
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Course-JavaScript-Dicoding.png" alt="Sertifikat JavaScript Dicoding" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">DICODING ACADEMY • 2026</span>
-                            <h3 class="cert-title">JavaScript Fundamental</h3>
-                            <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Contact Section -->
-            <section class="panel-card reveal" id="contact">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 05 // TRANSMISSION ]</span>
-                    <h2 class="section-heading">DIRECT CONTACT</h2>
-                </div>
-                <p class="contact-desc">Terbuka untuk kolaborasi project, pengembangan sistem, maupun diskusi software & network engineering.</p>
-                <div class="contact-grid">
-                    <a href="mailto:naufal.azhar.dev@gmail.com?subject=Kerja%20Sama&body=Halo%20saya%20tertarik%20menjalin%20kerja%20sama%20dengan%20anda" class="contact-card">
-                        <div class="contact-info">
-                            <span class="contact-lbl">EMAIL</span>
-                            <span class="contact-val">naufal.azhar.dev@gmail.com</span>
-                        </div>
-                        <span class="btn-icon">&rarr;</span>
-                    </a>
-                    <a href="https://wa.me/6283867884439?text=Halo%20saya%20tertarik%20menjalin%20kerja%20sama%20dengan%20anda" target="_blank" rel="noopener noreferrer" class="contact-card">
-                        <div class="contact-info">
-                            <span class="contact-lbl">WHATSAPP</span>
-                            <span class="contact-val">+62 838-6788-4439</span>
-                        </div>
-                        <span class="btn-icon">&rarr;</span>
-                    </a>
-                </div>
-            </section>
-
-        </div>
-    </main>
-
-    <!-- Modal Form Tambah Project Baru -->
-    <div id="project-modal" class="modal-backdrop hidden">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3>[ ADD NEW PROJECT ]</h3>
-                <button id="close-modal" class="btn-close">&times;</button>
-            </div>
-            <form id="project-form" class="modal-form">
-                <div class="form-group">
-                    <label>Judul Project</label>
-                    <input type="text" id="p-title" placeholder="Nama Project..." required>
-                </div>
-                <div class="form-group">
-                    <label>Kategori / Type</label>
-                    <input type="text" id="p-category" placeholder="Contoh: WEB APP / FASTAPI" required>
-                </div>
-                <div class="form-group">
-                    <label>Deskripsi Singkat</label>
-                    <textarea id="p-desc" placeholder="Penjelasan singkat solusi..." required></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Fitur Utama (Pisahkan dengan koma)</label>
-                    <input type="text" id="p-features" placeholder="Auth JWT, Multi Role Dashboard, Realtime Tracking">
-                </div>
-                <div class="form-group">
-                    <label>Tech Stack Tags (Pisahkan dengan koma)</label>
-                    <input type="text" id="p-tags" placeholder="Python, SQLite, JavaScript">
-                </div>
-                <div class="form-group">
-                    <label>Link Repository GitHub / Demo</label>
-                    <input type="url" id="p-link" placeholder="https://github.com/..." required>
-                </div>
-                <div class="modal-actions">
-                    <button type="button" id="btn-cancel" class="btn-secondary">Batal</button>
-                    <button type="submit" class="btn-primary">Simpan Project</button>
-                </div>
-            </form>
-        </div>
+<a class="skip-link" id="skip-link" href="#main">Skip to main content</a>
+<div class="page">
+  <header class="site-header" id="top">
+    <div class="controls" role="group" aria-label="Display controls">
+      <button type="button" id="theme-toggle" aria-label="Theme: light. Switch to dark.">Theme: light</button>
+      <button type="button" id="lang-toggle" aria-label="Language: English. Switch to Indonesian.">Language: English</button>
     </div>
+    <h1 id="person-name">Naufal Azhar</h1>
+    <p id="position">Backend developer and competitive programmer with hands-on project experience.</p>
+    <ul class="contact-row" id="contact-row" aria-label="Contact links">
+      <li><a id="contact-email" href="mailto:naufal.azhar.dev@gmail.com" aria-label="Email Naufal Azhar">naufal.azhar.dev@gmail.com</a></li>
+      <li><a id="contact-github" href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab">GitHub</a></li>
+      <li><a id="contact-cv" href="cv.html" aria-label="CV page">CV</a></li>
+      <li><a id="contact-whatsapp" href="https://wa.me/6283867884439" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp contact, opens in a new tab">WhatsApp</a></li>
+      <li><a id="contact-linkedin" href="https://linkedin.com/in/Naufal%20Azhar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, opens in a new tab">LinkedIn</a></li>
+      <li><a id="contact-dicoding" href="https://www.dicoding.com/users/naufal_azhar1231" target="_blank" rel="noopener noreferrer" aria-label="Dicoding profile, opens in a new tab">Dicoding</a></li>
+    </ul>
+    <div class="role-row">
+      <span id="reading-as">Reading as:</span>
+      <div class="role-group" role="group" aria-label="Reading role">
+        <button type="button" data-role="dev" aria-pressed="true">Developer</button>
+        <button type="button" data-role="cp" aria-pressed="false">Competitive Programmer</button>
+      </div>
+    </div>
+    <p class="note" id="role-focus" aria-live="polite">Build first: backend flows, data logic, and working projects.</p>
+  </header>
 
-    <!-- Footer -->
-    <footer class="sys-footer">
-        <div class="footer-inner">
-            <span>&copy; NAUFAL AZHAR — ALL SYSTEM RIGHTS RESERVED</span>
-            <span class="foot-tech">ENGINEERED WITH HTML / CSS / JS</span>
+  <main id="main">
+    <section id="achievements" aria-labelledby="achievements-title">
+      <h2 id="achievements-title">Achievements: in the queue</h2>
+      <p class="subtitle">Not accepted yet. Still submitting.</p>
+      <div class="soon-list">
+        <div class="soon-slot">
+          <div class="soon-info">
+            <strong class="soon-name">USACO</strong>
+            <span class="meta">Target: Bronze → Baseline &amp; Silver promotion</span>
+            <span class="meta">Deadline: Jan 8–11, Jan 29–Feb 1, Feb 19–22, 2027</span>
+            <span class="meta">Status: Not started</span>
+          </div>
+          <span class="soon" aria-label="SOON">SOON<span class="soon-cursor" aria-hidden="true">_</span></span>
         </div>
-    </footer>
-</div>
+        <div class="soon-slot">
+          <div class="soon-info">
+            <strong class="soon-name">MIT Battlecode 2027</strong>
+            <span class="meta">Target: Gain XP</span>
+            <span class="meta">Deadline: Kickoff Jan 4, final Jan 31, 2027</span>
+            <span class="meta">Status: Not started</span>
+          </div>
+          <span class="soon" aria-label="SOON">SOON<span class="soon-cursor" aria-hidden="true">_</span></span>
+        </div>
+        <div class="soon-slot">
+          <div class="soon-info">
+            <strong class="soon-name">OSN 2027</strong>
+            <span class="meta">Target: Informatics or Mathematics</span>
+            <span class="meta">Deadline: Estimated registration Feb–May 2027; OSN-K June 2027 (official schedule unconfirmed)</span>
+            <span class="meta">Status: Not started</span>
+          </div>
+          <span class="soon" aria-label="SOON">SOON<span class="soon-cursor" aria-hidden="true">_</span></span>
+        </div>
+      </div>
+      <div class="row submit-row">
+        <button type="button" id="submit-btn">Submit another attempt</button>
+        <span class="mono status-text" id="submit-status" aria-hidden="true">Verdict: pending</span>
+      </div>
+      <p class="sr-only" id="submit-live" aria-live="polite" aria-atomic="true"></p>
+      <h3 class="subsection-heading">Recorded facts</h3>
+      <ul class="cred-list">
+        <li class="cred-item">
+          <span class="cred-title">Belajar Dasar Pemrograman JavaScript</span>
+          <span class="cred-meta meta"><span>Dicoding Indonesia</span><span>Mar 2, 2026</span><span>ID KEXLQ9G70PG2</span> <a href="https://www.dicoding.com/certificates/KEXLQ9G70PG2" target="_blank" rel="noopener noreferrer" aria-label="Verify Belajar Dasar Pemrograman JavaScript credential, opens in a new tab">Verify</a></span>
+        </li>
+        <li class="cred-item">
+          <span class="cred-title">Belajar Dasar Pemrograman Web</span>
+          <span class="cred-meta meta"><span>Dicoding Indonesia</span><span>Feb 16, 2026</span><span>ID NVP7NG40OZR0</span> <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" aria-label="Verify Belajar Dasar Pemrograman Web credential, opens in a new tab">Verify</a></span>
+        </li>
+        <li class="cred-item">
+          <span class="cred-title">Memulai Pemrograman dengan Python</span>
+          <span class="cred-meta meta"><span>Dicoding Indonesia</span><span>Jan 25, 2026</span><span>ID 2VX35Q0O3PYQ</span> <a href="https://www.dicoding.com/certificates/2VX35Q0O3PYQ" target="_blank" rel="noopener noreferrer" aria-label="Verify Memulai Pemrograman dengan Python credential, opens in a new tab">Verify</a></span>
+        </li>
+        <li class="cred-item">
+          <span class="cred-title">Python Developer</span>
+          <span class="cred-meta meta"><span>SoloLearn</span><span>Jan 17, 2026</span><span>ID CC-77NHTE87</span></span>
+        </li>
+      </ul>
+    </section>
 
-<script src="JS/main.js"></script>
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div class="edu-entry">
+        <h3 class="edu-institution">SMK Bina Mandiri</h3>
+        <p class="meta edu-meta"><span>Vocational High School (SMK)</span><span>Computer Network and Telecommunications Engineering (TJKT)</span><span>Status: Active</span></p>
+        <p>Studies computer networking and systems fundamentals, with independent exploration of backend software engineering (Python, FastAPI, CLI, and databases).</p>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <p class="note">No formal work, organization, or internship experience is recorded in the source portfolio. Practical project work is documented in Projects.</p>
+      <p><a href="#projects">View projects</a></p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p class="note">Only fields supported by the source portfolio are shown.</p>
+      <div class="project-list">
+        <article class="project" id="project-desa-kita">
+          <div class="project-head">
+            <div>
+              <p class="meta project-category">WEB APPLICATION / FASTAPI</p>
+              <h3>Desa Kita</h3>
+              <p class="meta project-tags">FastAPI, Python, SQLite, HTML/CSS</p>
+            </div>
+          </div>
+          <div class="project-body" id="project-body-desa-kita">
+            <dl>
+              <dt>Problem</dt><dd>A village citizen reporting web application to ease communication between residents and administrators. Users can read public announcements, submit reports, and track handling status through role-based dashboards.</dd>
+              <dt>Method</dt><dd>FastAPI (Python) handles request flow and web application logic. Authentication (login/registration) and role separation between Admin and User run across a multi-dashboard. The report lifecycle covers recording through handling-status tracking. SQLite stores relational data and HTML/CSS renders the interface.</dd>
+              <dt>Data</dt><dd>SQLite relational storage for citizen reports, announcements, accounts, and report statuses.</dd>
+              <dt>Code</dt><dd><a href="https://github.com/Xhyro-v/Desa-Kita" target="_blank" rel="noopener noreferrer">github.com/Xhyro-v/Desa-Kita</a></dd>
+            </dl>
+          </div>
+        </article>
+        <article class="project" id="project-mini-market-insight">
+          <div class="project-head">
+            <div>
+              <p class="meta project-category">CLI UTILITY / FINANCE</p>
+              <h3>Mini Market Insight</h3>
+              <p class="meta project-tags">Python, CLI, JWT, Rest API</p>
+            </div>
+            <button type="button" class="btn toggle" data-toggle-project="mini-market-insight" aria-expanded="false" aria-controls="project-body-mini-market-insight" aria-label="Show details for Mini Market Insight">Open</button>
+          </div>
+          <div class="project-body" id="project-body-mini-market-insight" hidden>
+            <dl>
+              <dt>Problem</dt><dd>A command-line app to monitor cryptocurrency market movements. Users keep a personal watchlist and get decision support based on their average buy price.</dd>
+              <dt>Method</dt><dd>Python CLI utility for quick monitoring and analysis from the terminal. JWT token authentication gates user features. An external REST API supplies live crypto market prices. Decision support compares current values with the user's average buy price.</dd>
+              <dt>Data</dt><dd>External crypto market prices from a REST API; user watchlist, JWT-protected account access, and average buy-price records.</dd>
+              <dt>Code</dt><dd><a href="https://github.com/Xhyro-v/Mini-Market-Insight" target="_blank" rel="noopener noreferrer">github.com/Xhyro-v/Mini-Market-Insight</a></dd>
+            </dl>
+          </div>
+        </article>
+        <article class="project" id="project-mini-school-system">
+          <div class="project-head">
+            <div>
+              <p class="meta project-category">CLI SYSTEM / EDUCATION</p>
+              <h3>Mini School System</h3>
+              <p class="meta project-tags">Python, CLI, Data Logic</p>
+            </div>
+            <button type="button" class="btn toggle" data-toggle-project="mini-school-system" aria-expanded="false" aria-controls="project-body-mini-school-system" aria-label="Show details for Mini School System">Open</button>
+          </div>
+          <div class="project-body" id="project-body-mini-school-system" hidden>
+            <dl>
+              <dt>Problem</dt><dd>A terminal-based mini school management system to record student data, enter grades by NISN, and calculate student averages automatically.</dd>
+              <dt>Method</dt><dd>Python CLI focused on structured data handling and logic. Student identity is recorded as Nama, Umur, Gender, NISN, and Kelas. NISN acts as the unique identifier mapping grades to students. GPA/average is calculated from stored grade records.</dd>
+              <dt>Data</dt><dd>Student records (Nama, Umur, Gender, NISN, Kelas) and grades keyed by NISN.</dd>
+              <dt>Code</dt><dd><a href="https://github.com/Xhyro-v/School-System-cli" target="_blank" rel="noopener noreferrer">github.com/Xhyro-v/School-System-cli</a></dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="demos" aria-labelledby="demos-title">
+      <h2 id="demos-title">Interactive demos</h2>
+      <p class="note">Both demos run in your browser on made-up inputs. They are not trading results.</p>
+      <div class="demo-block" id="order-book">
+        <h3>Limit order book</h3>
+        <p>Send an order and see how it matches against resting orders by price and arrival time.</p>
+        <p>Price-time priority matching: market orders walk the book and incur slippage; limit orders rest if unfilled.</p>
+        <p class="note">Enable JavaScript to run the interactive order book and Monte Carlo demos.</p>
+      </div>
+      <div class="demo-block" id="monte-carlo">
+        <h3>Monte Carlo against a closed form</h3>
+        <p>Estimate a call price by simulating many possible price paths.</p>
+        <p>European call with S = K = 100, r = 5%, T = 1 year; the Monte Carlo estimate is compared with the Black–Scholes closed form.</p>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skill-group">
+        <h3>Programming Languages</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-name">Python</span><span class="skill-context">Main language for FastAPI APIs, data logic, and CLI utilities.</span></li>
+          <li class="skill-item"><span class="skill-name">JavaScript</span><span class="skill-context">Client-side interaction and DOM manipulation.</span></li>
+          <li class="skill-item"><span class="skill-name">HTML5 &amp; CSS3</span><span class="skill-context">Semantic web interface structure and responsive layout.</span></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend &amp; API</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-name">FastAPI</span><span class="skill-context">Python backend framework used in the Desa Kita web application.</span></li>
+          <li class="skill-item"><span class="skill-name">REST API &amp; JWT Auth</span><span class="skill-context">External data integration and token authentication in Mini Market Insight.</span></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Databases</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-name">SQLite</span><span class="skill-context">Lightweight relational storage in the web application.</span></li>
+          <li class="skill-item"><span class="skill-name">PostgreSQL</span><span class="skill-context">Relational database for structured application needs.</span></li>
+          <li class="skill-item"><span class="skill-name">SQL</span><span class="skill-context">Relational query language listed among core languages in the source portfolio.</span></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Infrastructure &amp; Tools</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-name">Git &amp; GitHub</span><span class="skill-context">Version control and project repository documentation.</span></li>
+          <li class="skill-item"><span class="skill-name">Railway &amp; Netlify</span><span class="skill-context">Deployment platforms for backend services and static sites.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">Static HTML, CSS, and JavaScript. 0 trackers, 0 cookies, 0 third-party requests.</footer>
+</div>
+<script src="js/data.js" defer></script>
+<script src="js/strings.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
