@@ -4,7 +4,7 @@
 
 const BUILD = {
   version: "1.0.0",
-  commit: "pending",
+  commit: "03bab96",
   stamp: "2027-01-01T02:15:00+07:00",
   date: "2027-01-01",
   memo: "PM-0001"
