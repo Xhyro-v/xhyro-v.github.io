@@ -1,348 +1,265 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Naufal Azhar — Backend Developer | Personal Memo</title>
-  <meta name="description" id="meta-description" content="Personal memo of Naufal Azhar, Backend Developer and TJKT student at SMK Bina Mandiri: projects, stack, errata, and contact.">
-  <meta name="author" content="Naufal Azhar">
-  <meta property="og:type" content="website">
-  <meta property="og:title" id="og-title" content="Naufal Azhar — Backend Developer | Personal Memo">
-  <meta property="og:description" id="og-description" content="Personal memo of Naufal Azhar, Backend Developer and TJKT student at SMK Bina Mandiri: projects, stack, errata, and contact.">
-  <meta property="og:locale" id="og-locale" content="en_US">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <script>
-    (function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},q=new URLSearchParams(location.search).get('lang'),s=g('lang_preference'),l=q==='en'||q==='id'?q:s==='en'||s==='id'?s:null;
-    if(!l){var n=navigator.languages||[navigator.language||'en'];for(var i=0;i<n.length;i++){if(/^(id|in)(-|$)/i.test(n[i])){l='id';break}if(/^en(-|$)/i.test(n[i])){l='en';break}}}l=l||'en';
-    var t=g('theme_preference'),k=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);d.setAttribute('data-theme',t==='light'||t==='dark'?t:k?'dark':'light');d.lang=l;if(l!=='en'){d.classList.add('i18n-loading');setTimeout(function(){d.classList.remove('i18n-loading')},1800)}})();
-  </script>
-  <link rel="preload" href="assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naufal Azhar — Backend Developer &amp; Competitive Programmer</title>
+<meta name="description" content="I am a backend developer and competitive programmer. This portfolio contains my projects, verified credentials, skill stack, and interactive limit order book and Monte Carlo demos.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naufal Azhar — Backend Developer &amp; Competitive Programmer">
+<meta property="og:description" content="I am a backend developer and competitive programmer. This portfolio contains my projects, verified credentials, skill stack, and interactive limit order book and Monte Carlo demos.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+(function () {
+  var d = document.documentElement, t = "light", l = "en";
+  var q = null, st = null, sl = null;
+  try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  try {
+    st = localStorage.getItem("theme");
+    sl = localStorage.getItem("lang");
+  } catch (e) {}
+  if (st === "light" || st === "dark") t = st;
+  else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+  if (q === "en" || q === "id") l = q;
+  else if (sl === "en" || sl === "id") l = sl;
+  else {
+    var nav = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < nav.length; i++) {
+      if (/^(id|in)\b/i.test(nav[i])) { l = "id"; break; }
+    }
+  }
+  d.setAttribute("data-theme", t);
+  d.setAttribute("data-lang", l);
+  d.lang = l;
+})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+<noscript>
+<style>
+.controls,.role-row,#role-focus,.submit-row,.toggle,#demos button,#demos input{display:none!important}
+.project-body[hidden]{display:block!important}
+</style>
+</noscript>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-  <div class="wrap">
-    <div class="controls">
-      <div class="ctl" role="group" aria-label="Color theme" data-i18n-attr="aria-label:ctl.theme">
-        <button type="button" class="tb" data-theme-set="light" aria-pressed="true" aria-label="Light theme" data-i18n-attr="aria-label:ctl.light">[bg=light]</button>
-        <button type="button" class="tb" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" data-i18n-attr="aria-label:ctl.dark">[bg=dark]</button>
-      </div>
-      <div class="ctl" role="group" aria-label="Language" data-i18n-attr="aria-label:ctl.lang">
-        <span>LANG=</span>
-        <button type="button" class="tb" data-lang-set="en" aria-pressed="true" aria-label="English" data-i18n-attr="aria-label:ctl.en">[en_US]</button>
-        <button type="button" class="tb" data-lang-set="id" aria-pressed="false" aria-label="Indonesian" data-i18n-attr="aria-label:ctl.id">[id_ID]</button>
-      </div>
-      <div class="ctl" role="group" aria-label="View" data-i18n-attr="aria-label:ctl.view">
-        <span>VIEW=</span>
-        <button type="button" class="tb" data-view-set="rendered" aria-pressed="true" aria-label="Rendered view" data-i18n-attr="aria-label:ctl.rendered">[rendered]</button>
-        <button type="button" class="tb" data-view-set="txt" aria-pressed="false" aria-label="Plain text view" data-i18n-attr="aria-label:ctl.txt">[txt]</button>
-        <button type="button" class="tb" data-view-set="md" aria-pressed="false" aria-label="Markdown view" data-i18n-attr="aria-label:ctl.md">[md]</button>
-        <button type="button" class="tb" data-view-set="json" aria-pressed="false" aria-label="JSON view" data-i18n-attr="aria-label:ctl.json">[json]</button>
-      </div>
-      <div class="ctl" role="group" aria-label="Vim keys" data-i18n-attr="aria-label:ctl.keys">
-        <span>KEYS=</span>
-        <button type="button" class="tb" data-keys-set="on" aria-pressed="true" aria-label="Enable Vim keys" data-i18n-attr="aria-label:ctl.keysOn">[keys]</button>
-        <button type="button" class="tb" data-keys-set="off" aria-pressed="false" aria-label="Disable Vim keys" data-i18n-attr="aria-label:ctl.keysOff">[nokeys]</button>
-      </div>
-      <button type="button" class="tb cmd-open" id="cmd-open" aria-label="Open command bar" data-i18n-attr="aria-label:cmd.open">[:]</button>
+<a class="skip-link" id="skip-link" href="#main">Skip to main content</a>
+<div class="page">
+  <header class="site-header" id="top">
+    <div class="controls" role="group" aria-label="Display controls">
+      <button type="button" id="theme-toggle" aria-label="Theme: light. Switch to dark.">Theme: light</button>
+      <button type="button" id="lang-toggle" aria-label="Language: English. Switch to Indonesian.">Language: English</button>
     </div>
-
-    <form class="cmdbar" id="cmdbar" hidden>
-      <label id="cmd-prompt" for="cmd-input">:</label>
-      <input id="cmd-input" name="cmd" type="text" autocomplete="off" spellcheck="false" aria-label="Command or filter input" data-i18n-attr="aria-label:cmd.input">
-      <button type="submit" class="tb" id="cmd-run" data-i18n="cmd.run">[run]</button>
-      <button type="button" class="tb" id="cmd-close" data-i18n="cmd.close">[close]</button>
-    </form>
-    <p class="cmd-output" id="cmd-output" role="status" aria-live="polite"></p>
-
-    <section class="overlay" id="overlay" role="dialog" aria-modal="false" aria-labelledby="overlay-title" tabindex="-1" hidden>
-      <div class="overlay-head">
-        <h2 id="overlay-title"></h2>
-        <button type="button" class="tb" id="overlay-close" data-i18n="cmd.close">[close]</button>
+    <h1 id="person-name">Naufal Azhar</h1>
+    <p id="position">I am a backend developer and competitive programmer with hands-on project experience.</p>
+    <ul class="contact-row" id="contact-row" aria-label="Contact links">
+      <li><a id="contact-email" href="mailto:naufal.azhar.dev@gmail.com" aria-label="Email Naufal Azhar">naufal.azhar.dev@gmail.com</a></li>
+      <li><a id="contact-github" href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab">GitHub</a></li>
+      <li><a id="contact-cv" href="cv.html" aria-label="CV page">CV</a></li>
+      <li><a id="contact-whatsapp" href="https://wa.me/6283867884439" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp contact, opens in a new tab">WhatsApp</a></li>
+      <li><a id="contact-linkedin" href="https://linkedin.com/in/Naufal%20Azhar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, opens in a new tab">LinkedIn</a></li>
+      <li><a id="contact-dicoding" href="https://www.dicoding.com/users/naufal_azhar1231" target="_blank" rel="noopener noreferrer" aria-label="Dicoding profile, opens in a new tab">Dicoding</a></li>
+    </ul>
+    <div class="role-row">
+      <span id="reading-as">Reading as:</span>
+      <div class="role-group" role="group" aria-label="Reading role">
+        <button type="button" data-role="dev" aria-pressed="true">Developer</button>
+        <button type="button" data-role="cp" aria-pressed="false">Competitive Programmer</button>
       </div>
-      <div id="overlay-body"></div>
+    </div>
+    <p class="note" id="role-focus" aria-live="polite">I focus on implementation: backend flows, data logic, and working projects.</p>
+  </header>
+
+  <main id="main">
+    <section id="achievements" aria-labelledby="achievements-title">
+      <h2 id="achievements-title">Achievements: in the queue</h2>
+      <p class="subtitle">Not accepted yet. I am still submitting.</p>
+      <div class="soon-list">
+        <div class="soon-slot">
+          <div class="soon-info">
+            <strong class="soon-name">USACO</strong>
+            <span class="meta">Target: Bronze → Baseline &amp; Silver promotion</span>
+            <span class="meta">Deadline: Jan 8–11, Jan 29–Feb 1, Feb 19–22, 2027</span>
+            <span class="meta">Status: Not started</span>
+          </div>
+          <span class="soon" aria-label="SOON">SOON<span class="soon-cursor" aria-hidden="true">_</span></span>
+        </div>
+        <div class="soon-slot">
+          <div class="soon-info">
+            <strong class="soon-name">MIT Battlecode 2027</strong>
+            <span class="meta">Target: Gain XP</span>
+            <span class="meta">Deadline: Kickoff Jan 4, final Jan 31, 2027</span>
+            <span class="meta">Status: Not started</span>
+          </div>
+          <span class="soon" aria-label="SOON">SOON<span class="soon-cursor" aria-hidden="true">_</span></span>
+        </div>
+        <div class="soon-slot">
+          <div class="soon-info">
+            <strong class="soon-name">OSN 2027</strong>
+            <span class="meta">Target: Informatics or Mathematics</span>
+            <span class="meta">Deadline: Estimated registration Feb–May 2027; OSN-K June 2027 (official schedule unconfirmed)</span>
+            <span class="meta">Status: Not started</span>
+          </div>
+          <span class="soon" aria-label="SOON">SOON<span class="soon-cursor" aria-hidden="true">_</span></span>
+        </div>
+      </div>
+      <div class="row submit-row">
+        <button type="button" id="submit-btn">Submit another attempt</button>
+        <span class="mono status-text" id="submit-status" aria-hidden="true">Verdict: pending</span>
+      </div>
+      <p class="sr-only" id="submit-live" aria-live="polite" aria-atomic="true"></p>
+      <h3 class="subsection-heading">Recorded facts</h3>
+      <ul class="cred-list">
+        <li class="cred-item">
+          <span class="cred-title">Belajar Dasar Pemrograman JavaScript</span>
+          <span class="cred-meta meta"><span>Dicoding Indonesia</span><span>Mar 2, 2026</span><span>ID KEXLQ9G70PG2</span> <a href="https://www.dicoding.com/certificates/KEXLQ9G70PG2" target="_blank" rel="noopener noreferrer" aria-label="Verify Belajar Dasar Pemrograman JavaScript credential, opens in a new tab">Verify</a></span>
+        </li>
+        <li class="cred-item">
+          <span class="cred-title">Belajar Dasar Pemrograman Web</span>
+          <span class="cred-meta meta"><span>Dicoding Indonesia</span><span>Feb 16, 2026</span><span>ID NVP7NG40OZR0</span> <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" aria-label="Verify Belajar Dasar Pemrograman Web credential, opens in a new tab">Verify</a></span>
+        </li>
+        <li class="cred-item">
+          <span class="cred-title">Memulai Pemrograman dengan Python</span>
+          <span class="cred-meta meta"><span>Dicoding Indonesia</span><span>Jan 25, 2026</span><span>ID 2VX35Q0O3PYQ</span> <a href="https://www.dicoding.com/certificates/2VX35Q0O3PYQ" target="_blank" rel="noopener noreferrer" aria-label="Verify Memulai Pemrograman dengan Python credential, opens in a new tab">Verify</a></span>
+        </li>
+        <li class="cred-item">
+          <span class="cred-title">Python Developer</span>
+          <span class="cred-meta meta"><span>SoloLearn</span><span>Jan 17, 2026</span><span>ID CC-77NHTE87</span></span>
+        </li>
+      </ul>
     </section>
 
-    <header class="memo-head" id="top">
-      <div class="memo-meta">
-        <p><strong>Personal Memo</strong></p>
-        <p>Category: Portfolio</p>
-        <p>Status: Maintained</p>
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div class="edu-entry">
+        <h3 class="edu-institution">SMK Bina Mandiri</h3>
+        <p class="meta edu-meta"><span>Vocational High School (SMK)</span><span>Computer Network and Telecommunications Engineering (TJKT)</span><span>Status: Active</span></p>
+        <p>I study computer networking and systems fundamentals while independently exploring backend software engineering (Python, FastAPI, CLI, and databases).</p>
       </div>
-      <div class="memo-id">
-        <p><strong>Naufal Azhar</strong> (@Xhyro-v)</p>
-        <p>Backend Developer</p>
-        <p><span data-i18n="header.focusLabel">System focus</span>: <span data-i18n="header.focus">Backend API, Data Logic &amp; CLI</span></p>
-        <p><span data-i18n="header.repoLabel">Repository</span>: <a href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer">github.com/Xhyro-v</a></p>
-        <p><span data-i18n="header.workLabel">Work contact</span>: <a href="mailto:naufal.azhar.dev@gmail.com">naufal.azhar.dev@gmail.com</a></p>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <p class="note">I have no formal work, organization, or internship experience listed yet. My practical project work is documented in Projects.</p>
+      <p><a href="#projects">View projects</a></p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p class="note">Only fields supported by the source portfolio are shown.</p>
+      <div class="project-list">
+        <article class="project" id="project-desa-kita">
+          <div class="project-head">
+            <div>
+              <p class="meta project-category">WEB APPLICATION / FASTAPI</p>
+              <h3>Desa Kita</h3>
+              <p class="meta project-tags">FastAPI, Python, SQLite, HTML/CSS</p>
+            </div>
+          </div>
+          <div class="project-body" id="project-body-desa-kita">
+            <dl>
+              <dt>Problem</dt><dd>Desa Kita is a village citizen reporting web application I built to ease communication between residents and administrators. Users can read public announcements, submit reports, and track handling status through role-based dashboards.</dd>
+              <dt>Method</dt><dd>I use FastAPI (Python) to handle request flow and web application logic, with login/registration authentication and Admin/User role separation running across a multi-dashboard. The report lifecycle covers recording through handling-status tracking. SQLite stores relational data and HTML/CSS renders the interface.</dd>
+              <dt>Data</dt><dd>I use SQLite for relational storage of citizen reports, announcements, accounts, and report statuses.</dd>
+              <dt>Code</dt><dd><a href="https://github.com/Xhyro-v/Desa-Kita" target="_blank" rel="noopener noreferrer">github.com/Xhyro-v/Desa-Kita</a></dd>
+            </dl>
+          </div>
+        </article>
+        <article class="project" id="project-mini-market-insight">
+          <div class="project-head">
+            <div>
+              <p class="meta project-category">CLI UTILITY / FINANCE</p>
+              <h3>Mini Market Insight</h3>
+              <p class="meta project-tags">Python, CLI, JWT, Rest API</p>
+            </div>
+            <button type="button" class="btn toggle" data-toggle-project="mini-market-insight" aria-expanded="false" aria-controls="project-body-mini-market-insight" aria-label="Show details for Mini Market Insight">Open</button>
+          </div>
+          <div class="project-body" id="project-body-mini-market-insight" hidden>
+            <dl>
+              <dt>Problem</dt><dd>Mini Market Insight is a command-line app I built to monitor cryptocurrency market movements. Users keep a personal watchlist and get decision support based on their average buy price.</dd>
+              <dt>Method</dt><dd>The utility runs as a Python CLI for quick monitoring and analysis from the terminal. I implemented JWT token authentication to gate user features and connected an external REST API for live crypto market prices. Decision support compares current values with the user's average buy price.</dd>
+              <dt>Data</dt><dd>I use external crypto market prices from a REST API, along with user watchlists, JWT-protected account access, and average buy-price records.</dd>
+              <dt>Code</dt><dd><a href="https://github.com/Xhyro-v/Mini-Market-Insight" target="_blank" rel="noopener noreferrer">github.com/Xhyro-v/Mini-Market-Insight</a></dd>
+            </dl>
+          </div>
+        </article>
+        <article class="project" id="project-mini-school-system">
+          <div class="project-head">
+            <div>
+              <p class="meta project-category">CLI SYSTEM / EDUCATION</p>
+              <h3>Mini School System</h3>
+              <p class="meta project-tags">Python, CLI, Data Logic</p>
+            </div>
+            <button type="button" class="btn toggle" data-toggle-project="mini-school-system" aria-expanded="false" aria-controls="project-body-mini-school-system" aria-label="Show details for Mini School System">Open</button>
+          </div>
+          <div class="project-body" id="project-body-mini-school-system" hidden>
+            <dl>
+              <dt>Problem</dt><dd>Mini School System is a terminal-based mini school management system I built to record student data, enter grades by NISN, and calculate student averages automatically.</dd>
+              <dt>Method</dt><dd>I built it as a Python CLI focused on structured data handling and logic. Student identity is recorded as Nama, Umur, Gender, NISN, and Kelas, and NISN acts as the unique identifier mapping grades to students. GPA/average is calculated from stored grade records.</dd>
+              <dt>Data</dt><dd>I manage student records (Nama, Umur, Gender, NISN, Kelas) and grades keyed by NISN.</dd>
+              <dt>Code</dt><dd><a href="https://github.com/Xhyro-v/School-System-cli" target="_blank" rel="noopener noreferrer">github.com/Xhyro-v/School-System-cli</a></dd>
+            </dl>
+          </div>
+        </article>
       </div>
-    </header>
-    <h1>Naufal Azhar — Backend Developer</h1>
+    </section>
 
-    <main id="main" tabindex="-1">
-      <div id="doc">
-        <section class="memo-section" id="abstract" data-nav tabindex="-1" aria-labelledby="abstract-title">
-          <h2 id="abstract-title" data-i18n="sec.abstract">Abstract</h2>
-          <p data-i18n="abstract.body">Naufal Azhar is a Backend Developer and TJKT student at SMK Bina Mandiri, working on server-side systems, REST APIs with Python and FastAPI, and command-line utilities for structured data. Current focus areas are CLI automation and utility tools, API architecture and documentation, and data tracking and financial logic. He builds pragmatic software to solve high-friction real-world problems.</p>
-        </section>
-
-        <nav class="toc" id="toc" aria-label="Table of Contents" data-i18n-attr="aria-label:toc.aria">
-          <h2 data-i18n="toc.title">Table of Contents</h2>
-          <ol>
-            <li><a href="#abstract" data-i18n="sec.abstract">Abstract</a></li>
-            <li><a href="#section-1"><span>1.</span> <span data-i18n="sec.projects">Projects</span></a>
-              <ol>
-                <li><a href="#section-1.1">1.1. Desa Kita</a></li>
-                <li><a href="#section-1.2">1.2. Mini Market Insight</a></li>
-                <li><a href="#section-1.3">1.3. Mini School System</a></li>
-              </ol>
-            </li>
-            <li><a href="#section-2"><span>2.</span> <span data-i18n="sec.stack">Stack</span></a></li>
-            <li><a href="#section-3"><span>3.</span> <span data-i18n="sec.errata">Errata</span></a></li>
-            <li><a href="#section-4"><span>4.</span> <span data-i18n="sec.contact">Contact</span></a></li>
-            <li><a href="#appendix-a" data-i18n="sec.appendix">Appendix A. Certifications</a></li>
-          </ol>
-        </nav>
-
-        <section class="memo-section" id="section-1" data-nav tabindex="-1" aria-labelledby="section-1-title">
-          <h2 id="section-1-title"><span class="num">1.</span> <span data-i18n="sec.projects">Projects</span></h2>
-
-          <article class="entry" id="section-1.1" data-nav data-project="1.1" tabindex="-1" aria-labelledby="p1-title">
-            <h3 id="p1-title"><span class="num">1.1.</span> Desa Kita</h3>
-            <p class="meta"><span data-i18n="field.category">Category</span>: WEB APPLICATION / FASTAPI</p>
-            <p class="meta"><span data-i18n="field.tags">Tags</span>: FastAPI, Python, SQLite, HTML/CSS</p>
-            <dl class="adr">
-              <div class="adr-row"><dt>Status</dt><dd><span class="ph" data-i18n="p1.status">{{PROJECT_1_STATUS}}</span></dd></div>
-              <div class="adr-row"><dt data-i18n="field.problem">Problem</dt><dd>
-                <p data-i18n="p1.problem">A village citizen-reporting web application that connects residents with administrators. Residents can read public announcements, submit reports, and track their handling status through role-based dashboards.</p>
-                <p class="sublabel" data-i18n="field.features">Features</p>
-                <ul class="plain-list" data-i18n-list="p1.features">
-                  <li>Authentication (login/registration)</li>
-                  <li>Role management (Admin/User)</li>
-                  <li>Public announcements &amp; multi-dashboard</li>
-                  <li>Report system, management, and status tracking</li>
-                </ul>
-              </dd></div>
-              <div class="adr-row"><dt data-i18n="field.constraints">Constraints</dt><dd><span class="ph" data-i18n="p1.constraints">{{PROJECT_1_CONSTRAINTS_EN}}</span></dd></div>
-              <div class="adr-row"><dt data-i18n="field.bottleneck">Bottleneck</dt><dd><span class="ph" data-i18n="p1.bottleneck">{{PROJECT_1_BOTTLENECK_EN}}</span></dd></div>
-              <div class="adr-row"><dt data-i18n="field.decision">Decision</dt><dd>
-                <ul class="plain-list" data-i18n-list="p1.decision">
-                  <li>The server side is built with FastAPI (Python) to handle request flow and application logic.</li>
-                  <li>It applies authentication (login/registration) and separates access rights between Admin and User roles across multiple dashboards.</li>
-                  <li>It supports the citizen report lifecycle from recording through handling-status tracking.</li>
-                  <li>SQLite stores relational data, and HTML/CSS provides the user interface.</li>
-                </ul>
-              </dd></div>
-              <div class="adr-row"><dt data-i18n="field.tradeoffs">Trade-offs</dt><dd><span class="ph" data-i18n="p1.tradeoffs">{{PROJECT_1_TRADEOFFS_EN}}</span></dd></div>
-            </dl>
-            <figure class="diagram">
-              <pre tabindex="0" role="img" aria-label="Box diagram: Browser (HTML/CSS) to FastAPI (Python) to SQLite." data-i18n-attr="aria-label:p1.figAria"><span aria-hidden="true" data-diagram="1">┌───────────────────┐    ┌───────────────────┐    ┌───────────────────┐
-│Browser (HTML/CSS) │    │FastAPI (Python)   │    │SQLite             │
-│User &amp; Admin UI    │---&gt;│Auth, Role &amp;       │---&gt;│Data Storage       │
-│                   │    │Reports            │    │                   │
-└───────────────────┘    └───────────────────┘    └───────────────────┘</span></pre>
-              <figcaption id="fig-1" data-i18n="p1.fig">Figure 1: Desa Kita request flow: Browser (HTML/CSS) to FastAPI (Python) to SQLite.</figcaption>
-            </figure>
-            <p class="meta"><span data-i18n="field.repository">Repository</span>: <a href="https://github.com/Xhyro-v/Desa-Kita.git" target="_blank" rel="noopener noreferrer">https://github.com/Xhyro-v/Desa-Kita.git</a></p>
-          </article>
-
-          <article class="entry" id="section-1.2" data-nav data-project="1.2" tabindex="-1" aria-labelledby="p2-title">
-            <h3 id="p2-title"><span class="num">1.2.</span> Mini Market Insight</h3>
-            <p class="meta"><span data-i18n="field.category">Category</span>: CLI UTILITY / FINANCE</p>
-            <p class="meta"><span data-i18n="field.tags">Tags</span>: Python, CLI, JWT, REST API</p>
-            <dl class="adr">
-              <div class="adr-row"><dt>Status</dt><dd><span class="ph" data-i18n="p2.status">{{PROJECT_2_STATUS}}</span></dd></div>
-              <div class="adr-row"><dt data-i18n="field.problem">Problem</dt><dd>
-                <p data-i18n="p2.problem">A command-line application for monitoring live cryptocurrency market price movements. Users can keep a personal watchlist and obtain reference points based on their average buy price.</p>
-                <p class="sublabel" data-i18n="field.features">Features</p>
-                <ul class="plain-list" data-i18n-list="p2.features">
-                  <li>JWT auth integration</li>
-                  <li>Personalized watchlist system</li>
-                  <li>Real-time crypto market price tracking</li>
-                  <li>Decision support based on user buy averages</li>
-                </ul>
-              </dd></div>
-              <div class="adr-row"><dt data-i18n="field.constraints">Constraints</dt><dd><span class="ph" data-i18n="p2.constraints">{{PROJECT_2_CONSTRAINTS_EN}}</span></dd></div>
-              <div class="adr-row"><dt data-i18n="field.bottleneck">Bottleneck</dt><dd><span class="ph" data-i18n="p2.bottleneck">{{PROJECT_2_BOTTLENECK_EN}}</span></dd></div>
-              <div class="adr-row"><dt data-i18n="field.decision">Decision</dt><dd>
-                <ul class="plain-list" data-i18n-list="p2.decision">
-                  <li>Runs as a Python-based CLI utility for fast monitoring and analysis in the terminal.</li>
-                  <li>Integrates JWT token-based authentication for user features.</li>
-                  <li>Connects to an external REST API to retrieve live crypto market prices.</li>
-                  <li>Applies decision-support logic by comparing against the user's average buy price.</li>
-                </ul>
-              </dd></div>
-              <div class="adr-row"><dt data-i18n="field.tradeoffs">Trade-offs</dt><dd><span class="ph" data-i18n="p2.tradeoffs">{{PROJECT_2_TRADEOFFS_EN}}</span></dd></div>
-            </dl>
-            <figure class="diagram">
-              <pre tabindex="0" role="img" aria-label="Box diagram: Terminal (CLI) to Python App, with a bidirectional link to the REST API." data-i18n-attr="aria-label:p2.figAria"><span aria-hidden="true" data-diagram="2">┌───────────────────┐    ┌───────────────────┐    ┌───────────────────┐
-│Terminal (CLI)     │    │Python App         │    │REST API           │
-│Input &amp; Watchlist  │---&gt;│JWT &amp; Buy Average  │&lt;--&gt;│Crypto Market Data │
-│                   │    │                   │    │                   │
-└───────────────────┘    └───────────────────┘    └───────────────────┘</span></pre>
-              <figcaption id="fig-2" data-i18n="p2.fig">Figure 2: Mini Market Insight flow: Terminal (CLI) to Python App, with a bidirectional link to the REST API.</figcaption>
-            </figure>
-            <p class="meta"><span data-i18n="field.repository">Repository</span>: <a href="https://github.com/Xhyro-v/Mini-Market-Insight" target="_blank" rel="noopener noreferrer">https://github.com/Xhyro-v/Mini-Market-Insight</a></p>
-          </article>
-
-          <article class="entry" id="section-1.3" data-nav data-project="1.3" tabindex="-1" aria-labelledby="p3-title">
-            <h3 id="p3-title"><span class="num">1.3.</span> Mini School System</h3>
-            <p class="meta"><span data-i18n="field.category">Category</span>: CLI SYSTEM / EDUCATION</p>
-            <p class="meta"><span data-i18n="field.tags">Tags</span>: Python, CLI, Data Logic</p>
-            <dl class="adr">
-              <div class="adr-row"><dt>Status</dt><dd><span class="ph" data-i18n="p3.status">{{PROJECT_3_STATUS}}</span></dd></div>
-              <div class="adr-row"><dt data-i18n="field.problem">Problem</dt><dd>
-                <p data-i18n="p3.problem">A terminal-based (CLI) simple school management application for recording student data, entering grades by NISN, and calculating student averages automatically.</p>
-                <p class="sublabel" data-i18n="field.features">Features</p>
-                <ul class="plain-list" data-i18n-list="p3.features">
-                  <li>Add student details (Nama, Umur, Gender, NISN, Kelas)</li>
-                  <li>Grade assignment system using NISN as a unique identifier</li>
-                  <li>Automated student GPA/average calculation</li>
-                </ul>
-              </dd></div>
-              <div class="adr-row"><dt data-i18n="field.constraints">Constraints</dt><dd><span class="ph" data-i18n="p3.constraints">{{PROJECT_3_CONSTRAINTS_EN}}</span></dd></div>
-              <div class="adr-row"><dt data-i18n="field.bottleneck">Bottleneck</dt><dd><span class="ph" data-i18n="p3.bottleneck">{{PROJECT_3_BOTTLENECK_EN}}</span></dd></div>
-              <div class="adr-row"><dt data-i18n="field.decision">Decision</dt><dd>
-                <ul class="plain-list" data-i18n-list="p3.decision">
-                  <li>Built with Python as a CLI system focused on data-management structure and logic.</li>
-                  <li>Records structured student identity data (Nama, Umur, Gender, NISN, and Kelas).</li>
-                  <li>Uses NISN as the unique identifier when mapping grades to student records.</li>
-                  <li>Automatically calculates student averages (GPA/average) from stored grade records.</li>
-                </ul>
-              </dd></div>
-              <div class="adr-row"><dt data-i18n="field.tradeoffs">Trade-offs</dt><dd><span class="ph" data-i18n="p3.tradeoffs">{{PROJECT_3_TRADEOFFS_EN}}</span></dd></div>
-            </dl>
-            <figure class="diagram">
-              <pre tabindex="0" role="img" aria-label="Box diagram: Terminal (CLI) to Data Logic (Python) to Grade Output." data-i18n-attr="aria-label:p3.figAria"><span aria-hidden="true" data-diagram="3">┌───────────────────┐    ┌───────────────────┐    ┌───────────────────┐
-│Terminal (CLI)     │    │Data Logic (Python)│    │Grade Output       │
-│Student Data &amp;     │---&gt;│Identification via │---&gt;│Student Average /  │
-│Grades             │    │NISN               │    │GPA                │
-└───────────────────┘    └───────────────────┘    └───────────────────┘</span></pre>
-              <figcaption id="fig-3" data-i18n="p3.fig">Figure 3: Mini School System flow: Terminal (CLI) to Data Logic (Python) to Grade Output.</figcaption>
-            </figure>
-            <p class="meta"><span data-i18n="field.repository">Repository</span>: <a href="https://github.com/Xhyro-v/School-System-cli" target="_blank" rel="noopener noreferrer">https://github.com/Xhyro-v/School-System-cli</a></p>
-          </article>
-        </section>
-
-        <section class="memo-section" id="section-2" data-nav tabindex="-1" aria-labelledby="section-2-title">
-          <h2 id="section-2-title"><span class="num">2.</span> <span data-i18n="sec.stack">Stack</span></h2>
-          <div class="stack-group" data-stack-group="programming">
-            <h3 data-i18n="group.programming">Programming Languages</h3>
-            <ul class="stack-list">
-              <li class="stack-item" data-stack-item="python"><span class="stack-name">Python</span> <span class="stack-context" data-i18n="stack.python">Primary language for FastAPI APIs, data logic, and CLI utilities</span></li>
-              <li class="stack-item" data-stack-item="javascript"><span class="stack-name">JavaScript</span> <span class="stack-context" data-i18n="stack.javascript">Client-side interaction and DOM manipulation</span></li>
-              <li class="stack-item" data-stack-item="html"><span class="stack-name">HTML5 &amp; CSS3</span> <span class="stack-context" data-i18n="stack.html">Semantic web interface structure and responsive layout</span></li>
-            </ul>
-          </div>
-          <div class="stack-group" data-stack-group="backend">
-            <h3 data-i18n="group.backend">Backend &amp; API</h3>
-            <ul class="stack-list">
-              <li class="stack-item" data-stack-item="fastapi"><span class="stack-name">FastAPI</span> <span class="stack-context" data-i18n="stack.fastapi">Python backend framework in the Desa Kita web application</span></li>
-              <li class="stack-item" data-stack-item="rest"><span class="stack-name">REST API &amp; JWT Auth</span> <span class="stack-context" data-i18n="stack.rest">External data integration and token authentication in Mini Market Insight</span></li>
-            </ul>
-          </div>
-          <div class="stack-group" data-stack-group="databases">
-            <h3 data-i18n="group.databases">Databases</h3>
-            <ul class="stack-list">
-              <li class="stack-item" data-stack-item="sqlite"><span class="stack-name">SQLite</span> <span class="stack-context" data-i18n="stack.sqlite">Lightweight relational data storage in the web application</span></li>
-              <li class="stack-item" data-stack-item="postgresql"><span class="stack-name">PostgreSQL</span> <span class="stack-context" data-i18n="stack.postgresql">Relational database for structured application needs</span></li>
-              <li class="stack-item" data-stack-item="sql"><span class="stack-name">SQL</span> <span class="stack-context" data-i18n="stack.sql">Listed under Databases by owner decision; no project attribution is recorded in the source files.</span></li>
-            </ul>
-          </div>
-          <div class="stack-group" data-stack-group="tools">
-            <h3 data-i18n="group.tools">Infrastructure &amp; Tools</h3>
-            <ul class="stack-list">
-              <li class="stack-item" data-stack-item="git"><span class="stack-name">Git &amp; GitHub</span> <span class="stack-context" data-i18n="stack.git">Version control and project repository documentation</span></li>
-              <li class="stack-item" data-stack-item="deploy"><span class="stack-name">Railway &amp; Netlify</span> <span class="stack-context" data-i18n="stack.deploy">Deployment platforms for backend services and static sites</span></li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="memo-section" id="section-3" data-nav tabindex="-1" aria-labelledby="section-3-title">
-          <h2 id="section-3-title"><span class="num">3.</span> <span data-i18n="sec.errata">Errata</span></h2>
-          <ol class="plain-list" data-i18n-list="errata.items">
-            <li>Known issue: the source LinkedIn URL contains an encoded space; it is shown as {{LINKEDIN_URL}} until the slug is verified.</li>
-            <li>Missing data: the CV is not published; {{CV_URL}} remains a text placeholder.</li>
-            <li>Quirk: certification titles and dates follow the certificate images, not the earlier HTML labels.</li>
-            <li>Limitation: project Status, Constraints, Bottleneck, and Trade-offs are not recorded in the source files and remain placeholders.</li>
-            <li>Design principle: "Build pragmatic software to solve high-friction real-world problems."</li>
-            <li>Technical limit: this is a static, client-side document; txt, md, and json views are generated in the browser from the same data.</li>
-            <li>Changelog: rebuilt as a bilingual technical memo; removed Google Fonts requests and legacy project forms; zero third-party runtime requests.</li>
-          </ol>
-        </section>
-
-        <section class="memo-section" id="section-4" data-nav tabindex="-1" aria-labelledby="section-4-title">
-          <h2 id="section-4-title"><span class="num">4.</span> <span data-i18n="sec.contact">Contact</span></h2>
-          <p data-i18n="contact.lead">Open to PKL/internship opportunities, software project collaboration, and technical discussions on backend development and networking.</p>
-          <dl class="adr">
-            <div class="adr-row"><dt>Email</dt><dd><a href="mailto:naufal.azhar.dev@gmail.com">naufal.azhar.dev@gmail.com</a></dd></div>
-            <div class="adr-row"><dt>WhatsApp</dt><dd><a href="https://wa.me/6283867884439" target="_blank" rel="noopener noreferrer">+62 838-6788-4439</a></dd></div>
-            <div class="adr-row"><dt>GitHub</dt><dd><a href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer">github.com/Xhyro-v</a></dd></div>
-            <div class="adr-row"><dt>LinkedIn</dt><dd><span class="ph">{{LINKEDIN_URL}}</span></dd></div>
-            <div class="adr-row"><dt>Dicoding</dt><dd><a href="https://www.dicoding.com/users/naufal_azhar1231" target="_blank" rel="noopener noreferrer">naufal_azhar1231</a></dd></div>
-            <div class="adr-row"><dt>CV</dt><dd><span class="ph">{{CV_URL}}</span></dd></div>
-          </dl>
-        </section>
-
-        <section class="memo-section" id="appendix-a" data-nav tabindex="-1" aria-labelledby="appendix-title">
-          <h2 id="appendix-title" data-i18n="sec.appendix">Appendix A. Certifications</h2>
-          <p class="meta" data-i18n="cert.note">Certificate titles, dates, and credential IDs follow the certificate images. SoloLearn credential is shown as plain text.</p>
-          <table class="cert-table" aria-labelledby="appendix-title">
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="cert.colTitle">Certification</th>
-                <th scope="col" data-i18n="cert.colIssuer">Issuer</th>
-                <th scope="col" data-i18n="cert.colDate">Date</th>
-                <th scope="col" data-i18n="cert.colCredential">Credential</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Certification" data-i18n-attr="data-label:cert.colTitle">Belajar Dasar Pemrograman Web</td>
-                <td data-label="Issuer" data-i18n-attr="data-label:cert.colIssuer">Dicoding Indonesia</td>
-                <td data-label="Date" data-i18n-attr="data-label:cert.colDate">2026-02-16</td>
-                <td data-label="Credential" data-i18n-attr="data-label:cert.colCredential"><a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer">NVP7NG40OZR0</a></td>
-              </tr>
-              <tr>
-                <td data-label="Certification" data-i18n-attr="data-label:cert.colTitle">Belajar Dasar Pemrograman JavaScript</td>
-                <td data-label="Issuer" data-i18n-attr="data-label:cert.colIssuer">Dicoding Indonesia</td>
-                <td data-label="Date" data-i18n-attr="data-label:cert.colDate">2026-03-02</td>
-                <td data-label="Credential" data-i18n-attr="data-label:cert.colCredential"><a href="https://www.dicoding.com/certificates/KEXLQ9G70PG2" target="_blank" rel="noopener noreferrer">KEXLQ9G70PG2</a></td>
-              </tr>
-              <tr>
-                <td data-label="Certification" data-i18n-attr="data-label:cert.colTitle">Memulai Pemrograman dengan Python</td>
-                <td data-label="Issuer" data-i18n-attr="data-label:cert.colIssuer">Dicoding Indonesia</td>
-                <td data-label="Date" data-i18n-attr="data-label:cert.colDate">2026-01-25</td>
-                <td data-label="Credential" data-i18n-attr="data-label:cert.colCredential"><a href="https://www.dicoding.com/certificates/2VX35Q0O3PYQ" target="_blank" rel="noopener noreferrer">2VX35Q0O3PYQ</a></td>
-              </tr>
-              <tr>
-                <td data-label="Certification" data-i18n-attr="data-label:cert.colTitle">Python Developer</td>
-                <td data-label="Issuer" data-i18n-attr="data-label:cert.colIssuer">SoloLearn</td>
-                <td data-label="Date" data-i18n-attr="data-label:cert.colDate">2026-01-17</td>
-                <td data-label="Credential" data-i18n-attr="data-label:cert.colCredential">CC-77NHTE87</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+    <section id="demos" aria-labelledby="demos-title">
+      <h2 id="demos-title">Interactive demos</h2>
+      <p class="note">You can run both demos in your browser on made-up inputs; they are not trading results.</p>
+      <div class="demo-block" id="order-book">
+        <h3>Limit order book</h3>
+        <p>You send an order, and I match it against resting orders by price and arrival time.</p>
+        <p>I match orders by price-time priority: market orders walk the book and incur slippage; limit orders rest if unfilled.</p>
+        <p class="note">Enable JavaScript to run the interactive order book and Monte Carlo demos.</p>
       </div>
+      <div class="demo-block" id="monte-carlo">
+        <h3>Monte Carlo against a closed form</h3>
+        <p>You can estimate a call price by simulating many possible price paths.</p>
+        <p>I compare the Monte Carlo estimate for a European call (S = K = 100, r = 5%, T = 1 year) with the Black–Scholes closed form.</p>
+      </div>
+    </section>
 
-      <pre id="raw-view" class="raw" tabindex="0" aria-label="Raw document view" data-i18n-attr="aria-label:raw.aria" hidden></pre>
-    </main>
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skill-group">
+        <h3>Programming Languages</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-name">Python</span><span class="skill-context">Python is my main language for FastAPI APIs, data logic, and CLI utilities.</span></li>
+          <li class="skill-item"><span class="skill-name">JavaScript</span><span class="skill-context">I use JavaScript for client-side interaction and DOM manipulation.</span></li>
+          <li class="skill-item"><span class="skill-name">HTML5 &amp; CSS3</span><span class="skill-context">I use HTML5 &amp; CSS3 for semantic web interface structure and responsive layout.</span></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend &amp; API</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-name">FastAPI</span><span class="skill-context">FastAPI is the Python backend framework I use in the Desa Kita web application.</span></li>
+          <li class="skill-item"><span class="skill-name">REST API &amp; JWT Auth</span><span class="skill-context">I applied external data integration and token authentication in Mini Market Insight.</span></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Databases</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-name">SQLite</span><span class="skill-context">I use SQLite for lightweight relational storage in the web application.</span></li>
+          <li class="skill-item"><span class="skill-name">PostgreSQL</span><span class="skill-context">PostgreSQL is a relational database I use for structured application needs.</span></li>
+          <li class="skill-item"><span class="skill-name">SQL</span><span class="skill-context">SQL is the relational query language I use.</span></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Infrastructure &amp; Tools</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><span class="skill-name">Git &amp; GitHub</span><span class="skill-context">I use Git &amp; GitHub for version control and project repository documentation.</span></li>
+          <li class="skill-item"><span class="skill-name">Railway &amp; Netlify</span><span class="skill-context">Railway &amp; Netlify are the deployment platforms I use for backend services and static sites.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-    <footer class="memo-foot">
-      <p>build {{BUILD_VERSION}} commit {{COMMIT_HASH}}</p>
-      <p>timestamp {{BUILD_TIMESTAMP}}</p>
-      <p id="theme-locale">theme=light locale=en_US</p>
-      <p>0 trackers, 0 cookies, 0 tracking pixels</p>
-    </footer>
-  </div>
-
-  <!-- Build placeholders: {{BUILD_VERSION}}, {{BUILD_TIMESTAMP}} (RFC 3339), {{COMMIT_HASH}}. Example baseline commit: 647265e. -->
-  <!-- TODO: verify the LinkedIn slug. The old source URL contains an encoded space: https://linkedin.com/in/Naufal%20Azhar. Current display uses {{LINKEDIN_URL}}. -->
-  <!-- Personal Memo: static, bilingual, zero third-party runtime requests. Try ? for keys or : for commands. -->
-  <script id="memo-data" type="application/json">{"contact":{"email":"naufal.azhar.dev@gmail.com","waLabel":"+62 838-6788-4439","waUrl":"https://wa.me/6283867884439","ghLabel":"github.com/Xhyro-v","ghUrl":"https://github.com/Xhyro-v","linkedin":"{{LINKEDIN_URL}}","dicodingLabel":"naufal_azhar1231","dicodingUrl":"https://www.dicoding.com/users/naufal_azhar1231","cv":"{{CV_URL}}"},"stack":[["programming",[["Python","python"],["JavaScript","javascript"],["HTML5 & CSS3","html"]]],["backend",[["FastAPI","fastapi"],["REST API & JWT Auth","rest"]]],["databases",[["SQLite","sqlite"],["PostgreSQL","postgresql"],["SQL","sql"]]],["tools",[["Git & GitHub","git"],["Railway & Netlify","deploy"]]]],"projects":[{"id":"1.1","title":"Desa Kita","category":"WEB APPLICATION / FASTAPI","tags":["FastAPI","Python","SQLite","HTML/CSS"],"repo":"https://github.com/Xhyro-v/Desa-Kita.git"},{"id":"1.2","title":"Mini Market Insight","category":"CLI UTILITY / FINANCE","tags":["Python","CLI","JWT","REST API"],"repo":"https://github.com/Xhyro-v/Mini-Market-Insight","bi":true},{"id":"1.3","title":"Mini School System","category":"CLI SYSTEM / EDUCATION","tags":["Python","CLI","Data Logic"],"repo":"https://github.com/Xhyro-v/School-System-cli"}],"certs":[{"title":"Belajar Dasar Pemrograman Web","issuer":"Dicoding Indonesia","date":"2026-02-16","id":"NVP7NG40OZR0","url":"https://www.dicoding.com/certificates/NVP7NG40OZR0"},{"title":"Belajar Dasar Pemrograman JavaScript","issuer":"Dicoding Indonesia","date":"2026-03-02","id":"KEXLQ9G70PG2","url":"https://www.dicoding.com/certificates/KEXLQ9G70PG2"},{"title":"Memulai Pemrograman dengan Python","issuer":"Dicoding Indonesia","date":"2026-01-25","id":"2VX35Q0O3PYQ","url":"https://www.dicoding.com/certificates/2VX35Q0O3PYQ"},{"title":"Python Developer","issuer":"SoloLearn","date":"2026-01-17","id":"CC-77NHTE87","url":""}]}</script>
-  <script src="JS/i18n.js"></script>
-  <script src="JS/main.js"></script>
+  <footer class="site-footer" id="site-footer">Static HTML, CSS, and JavaScript. 0 trackers, 0 cookies, 0 third-party requests.</footer>
+</div>
+<script src="js/data.js" defer></script>
+<script src="js/strings.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
