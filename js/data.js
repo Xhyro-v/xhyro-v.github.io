@@ -116,15 +116,15 @@ window.PORTFOLIO_DATA = {
       id: "Aktif"
     },
     description: {
-      en: "Studies computer networking and systems fundamentals, with independent exploration of backend software engineering (Python, FastAPI, CLI, and databases).",
-      id: "Mempelajari dasar jaringan komputer dan sistem, disertai eksplorasi mandiri di bidang rekayasa perangkat lunak backend (Python, FastAPI, CLI, dan basis data)."
+      en: "I study computer networking and systems fundamentals while independently exploring backend software engineering (Python, FastAPI, CLI, and databases).",
+      id: "Saya mempelajari dasar jaringan komputer dan sistem, serta mengeksplorasi secara mandiri rekayasa perangkat lunak backend (Python, FastAPI, CLI, dan basis data)."
     }
   },
   experience: {
     entries: [],
     empty: {
-      en: "No formal work, organization, or internship experience is recorded in the source portfolio. Practical project work is documented in Projects.",
-      id: "Belum ada pengalaman kerja, organisasi, atau magang yang tercatat di berkas sumber. Pengalaman praktis berbasis proyek terdokumentasi di bagian Proyek."
+      en: "I have no formal work, organization, or internship experience listed yet. My practical project work is documented in Projects.",
+      id: "Saya belum memiliki pengalaman kerja, organisasi, atau magang yang tercatat. Pengalaman praktis berbasis proyek saya dokumentasikan di bagian Proyek."
     }
   },
   projects: [
@@ -134,16 +134,16 @@ window.PORTFOLIO_DATA = {
       category: { en: "WEB APPLICATION / FASTAPI", id: "APLIKASI WEB / FASTAPI" },
       tags: ["FastAPI", "Python", "SQLite", "HTML/CSS"],
       problem: {
-        en: "A village citizen reporting web application to ease communication between residents and administrators. Users can read public announcements, submit reports, and track handling status through role-based dashboards.",
-        id: "Aplikasi web pelaporan warga desa untuk memudahkan komunikasi antara warga dan pengelola. Pengguna dapat membaca pengumuman publik, menyampaikan laporan, serta memantau status penanganannya melalui dashboard sesuai peran."
+        en: "Desa Kita is a village citizen reporting web application I built to ease communication between residents and administrators. Users can read public announcements, submit reports, and track handling status through role-based dashboards.",
+        id: "Desa Kita adalah aplikasi web pelaporan warga desa yang saya bangun untuk memudahkan komunikasi antara warga dan pengelola. Pengguna dapat membaca pengumuman publik, menyampaikan laporan, serta memantau status penanganannya melalui dashboard sesuai peran."
       },
       method: {
-        en: "FastAPI (Python) handles request flow and web application logic. Authentication (login/registration) and role separation between Admin and User run across a multi-dashboard. The report lifecycle covers recording through handling-status tracking. SQLite stores relational data and HTML/CSS renders the interface.",
-        id: "FastAPI (Python) menangani alur permintaan dan logika aplikasi web. Autentikasi (login/registrasi) serta pemisahan hak akses Admin dan User berjalan pada multi-dashboard. Siklus laporan mencakup pencatatan hingga pelacakan status penanganan. SQLite menyimpan data relasional dan HTML/CSS menangani antarmuka."
+        en: "I use FastAPI (Python) to handle request flow and web application logic, with login/registration authentication and Admin/User role separation running across a multi-dashboard. The report lifecycle covers recording through handling-status tracking. SQLite stores relational data and HTML/CSS renders the interface.",
+        id: "Saya menggunakan FastAPI (Python) untuk menangani alur permintaan dan logika aplikasi web, dengan autentikasi login/registrasi serta pemisahan hak akses Admin dan User yang berjalan pada multi-dashboard. Siklus laporan mencakup pencatatan hingga pelacakan status penanganan. SQLite menyimpan data relasional dan HTML/CSS menangani antarmuka."
       },
       data: {
-        en: "SQLite relational storage for citizen reports, announcements, accounts, and report statuses.",
-        id: "Penyimpanan relasional SQLite untuk laporan warga, pengumuman, akun, dan status laporan."
+        en: "I use SQLite for relational storage of citizen reports, announcements, accounts, and report statuses.",
+        id: "Saya menggunakan SQLite untuk penyimpanan relasional laporan warga, pengumuman, akun, dan status laporan."
       },
       result: null,
       limits: null,
@@ -155,16 +155,16 @@ window.PORTFOLIO_DATA = {
       category: { en: "CLI UTILITY / FINANCE", id: "UTILITAS CLI / KEUANGAN" },
       tags: ["Python", "CLI", "JWT", "Rest API"],
       problem: {
-        en: "A command-line app to monitor cryptocurrency market movements. Users keep a personal watchlist and get decision support based on their average buy price.",
-        id: "Aplikasi berbasis baris perintah (CLI) untuk memantau pergerakan harga pasar kripto. Pengguna dapat menyimpan watchlist pribadi dan memperoleh referensi pertimbangan berdasarkan harga beli rata-rata."
+        en: "Mini Market Insight is a command-line app I built to monitor cryptocurrency market movements. Users keep a personal watchlist and get decision support based on their average buy price.",
+        id: "Mini Market Insight adalah aplikasi berbasis baris perintah (CLI) yang saya bangun untuk memantau pergerakan harga pasar kripto. Pengguna dapat menyimpan watchlist pribadi dan memperoleh referensi pertimbangan berdasarkan harga beli rata-rata."
       },
       method: {
-        en: "Python CLI utility for quick monitoring and analysis from the terminal. JWT token authentication gates user features. An external REST API supplies live crypto market prices. Decision support compares current values with the user's average buy price.",
-        id: "Utilitas CLI Python untuk pemantauan dan analisis cepat melalui terminal. Autentikasi token JWT membatasi akses fitur pengguna. REST API eksternal mengambil harga pasar kripto secara langsung. Dukungan keputusan membandingkan harga dengan harga beli rata-rata pengguna."
+        en: "The utility runs as a Python CLI for quick monitoring and analysis from the terminal. I implemented JWT token authentication to gate user features and connected an external REST API for live crypto market prices. Decision support compares current values with the user's average buy price.",
+        id: "Utilitas ini berjalan sebagai CLI Python untuk pemantauan dan analisis cepat melalui terminal. Saya menerapkan autentikasi token JWT untuk membatasi akses fitur pengguna dan menghubungkan REST API eksternal untuk mengambil harga pasar kripto secara langsung. Dukungan keputusan membandingkan harga dengan harga beli rata-rata pengguna."
       },
       data: {
-        en: "External crypto market prices from a REST API; user watchlist, JWT-protected account access, and average buy-price records.",
-        id: "Harga pasar kripto dari REST API eksternal; watchlist pengguna, akses akun berbasis token JWT, dan catatan harga beli rata-rata."
+        en: "I use external crypto market prices from a REST API, along with user watchlists, JWT-protected account access, and average buy-price records.",
+        id: "Saya menggunakan harga pasar kripto dari REST API eksternal, bersama watchlist pengguna, akses akun berbasis token JWT, dan catatan harga beli rata-rata."
       },
       result: null,
       limits: null,
@@ -176,16 +176,16 @@ window.PORTFOLIO_DATA = {
       category: { en: "CLI SYSTEM / EDUCATION", id: "SISTEM CLI / PENDIDIKAN" },
       tags: ["Python", "CLI", "Data Logic"],
       problem: {
-        en: "A terminal-based mini school management system to record student data, enter grades by NISN, and calculate student averages automatically.",
-        id: "Aplikasi manajemen sekolah sederhana berbasis terminal (CLI) untuk mencatat data siswa, memasukkan nilai berdasarkan NISN, serta menghitung nilai rata-rata siswa secara otomatis."
+        en: "Mini School System is a terminal-based mini school management system I built to record student data, enter grades by NISN, and calculate student averages automatically.",
+        id: "Mini School System adalah aplikasi manajemen sekolah sederhana berbasis terminal (CLI) yang saya bangun untuk mencatat data siswa, memasukkan nilai berdasarkan NISN, serta menghitung nilai rata-rata siswa secara otomatis."
       },
       method: {
-        en: "Python CLI focused on structured data handling and logic. Student identity is recorded as Nama, Umur, Gender, NISN, and Kelas. NISN acts as the unique identifier mapping grades to students. GPA/average is calculated from stored grade records.",
-        id: "CLI Python yang berfokus pada struktur dan logika pengelolaan data. Identitas siswa dicatat sebagai Nama, Umur, Gender, NISN, dan Kelas. NISN menjadi identitas unik untuk memetakan nilai ke siswa. GPA/rata-rata dihitung otomatis dari catatan nilai yang tersimpan."
+        en: "I built it as a Python CLI focused on structured data handling and logic. Student identity is recorded as Nama, Umur, Gender, NISN, and Kelas, and NISN acts as the unique identifier mapping grades to students. GPA/average is calculated from stored grade records.",
+        id: "Saya membangunnya sebagai CLI Python yang berfokus pada struktur dan logika pengelolaan data. Identitas siswa dicatat sebagai Nama, Umur, Gender, NISN, dan Kelas, dan NISN menjadi identitas unik untuk memetakan nilai ke siswa. GPA/rata-rata dihitung dari catatan nilai yang tersimpan."
       },
       data: {
-        en: "Student records (Nama, Umur, Gender, NISN, Kelas) and grades keyed by NISN.",
-        id: "Data siswa (Nama, Umur, Gender, NISN, Kelas) dan nilai yang dipetakan melalui NISN."
+        en: "I manage student records (Nama, Umur, Gender, NISN, Kelas) and grades keyed by NISN.",
+        id: "Saya mengelola data siswa (Nama, Umur, Gender, NISN, Kelas) dan nilai yang dipetakan melalui NISN."
       },
       result: null,
       limits: null,
@@ -199,22 +199,22 @@ window.PORTFOLIO_DATA = {
         {
           name: "Python",
           context: {
-            en: "Main language for FastAPI APIs, data logic, and CLI utilities.",
-            id: "Bahasa utama untuk API FastAPI, logika data, dan utilitas CLI."
+            en: "Python is my main language for FastAPI APIs, data logic, and CLI utilities.",
+            id: "Python adalah bahasa utama saya untuk API FastAPI, logika data, dan utilitas CLI."
           }
         },
         {
           name: "JavaScript",
           context: {
-            en: "Client-side interaction and DOM manipulation.",
-            id: "Interaksi sisi klien dan manipulasi DOM."
+            en: "I use JavaScript for client-side interaction and DOM manipulation.",
+            id: "JavaScript saya gunakan untuk interaksi sisi klien dan manipulasi DOM."
           }
         },
         {
           name: "HTML5 & CSS3",
           context: {
-            en: "Semantic web interface structure and responsive layout.",
-            id: "Struktur antarmuka web semantik dan tata letak responsif."
+            en: "I use HTML5 & CSS3 for semantic web interface structure and responsive layout.",
+            id: "HTML5 & CSS3 saya gunakan untuk struktur antarmuka web semantik dan tata letak responsif."
           }
         }
       ]
@@ -225,15 +225,15 @@ window.PORTFOLIO_DATA = {
         {
           name: "FastAPI",
           context: {
-            en: "Python backend framework used in the Desa Kita web application.",
-            id: "Framework backend Python pada proyek aplikasi web Desa Kita."
+            en: "FastAPI is the Python backend framework I use in the Desa Kita web application.",
+            id: "FastAPI adalah framework backend Python yang saya gunakan pada proyek aplikasi web Desa Kita."
           }
         },
         {
           name: "REST API & JWT Auth",
           context: {
-            en: "External data integration and token authentication in Mini Market Insight.",
-            id: "Integrasi data eksternal dan autentikasi token pada Mini Market Insight."
+            en: "I applied external data integration and token authentication in Mini Market Insight.",
+            id: "Integrasi data eksternal dan autentikasi token saya terapkan pada Mini Market Insight."
           }
         }
       ]
@@ -244,22 +244,22 @@ window.PORTFOLIO_DATA = {
         {
           name: "SQLite",
           context: {
-            en: "Lightweight relational storage in the web application.",
-            id: "Penyimpanan data relasional ringan pada aplikasi web."
+            en: "I use SQLite for lightweight relational storage in the web application.",
+            id: "SQLite saya gunakan untuk penyimpanan data relasional ringan pada aplikasi web."
           }
         },
         {
           name: "PostgreSQL",
           context: {
-            en: "Relational database for structured application needs.",
-            id: "Basis data relasional untuk kebutuhan aplikasi skala terstruktur."
+            en: "PostgreSQL is a relational database I use for structured application needs.",
+            id: "PostgreSQL adalah basis data relasional yang saya gunakan untuk kebutuhan aplikasi skala terstruktur."
           }
         },
         {
           name: "SQL",
           context: {
-            en: "Relational query language listed among core languages in the source portfolio.",
-            id: "Bahasa kueri relasional yang tercantum sebagai bahasa inti di portofolio sumber."
+            en: "SQL is the relational query language I use.",
+            id: "SQL adalah bahasa kueri relasional yang saya gunakan."
           }
         }
       ]
@@ -270,15 +270,15 @@ window.PORTFOLIO_DATA = {
         {
           name: "Git & GitHub",
           context: {
-            en: "Version control and project repository documentation.",
-            id: "Kontrol versi kode dan dokumentasi repositori proyek."
+            en: "I use Git & GitHub for version control and project repository documentation.",
+            id: "Git & GitHub saya gunakan untuk kontrol versi kode dan dokumentasi repositori proyek."
           }
         },
         {
           name: "Railway & Netlify",
           context: {
-            en: "Deployment platforms for backend services and static sites.",
-            id: "Platform deployment untuk layanan backend dan situs statis."
+            en: "Railway & Netlify are the deployment platforms I use for backend services and static sites.",
+            id: "Railway & Netlify saya gunakan sebagai platform deployment untuk layanan backend dan situs statis."
           }
         }
       ]
