@@ -1,0 +1,11 @@
+/* TEAM */
+Name: Naufal Azhar
+Handle: Xhyro-v
+Role: Backend Developer
+Contact: naufal.azhar.dev@gmail.com
+GitHub: https://github.com/Xhyro-v
+Dicoding: https://www.dicoding.com/users/naufal_azhar1231
+
+/* SITE */
+Standards: HTML5, CSS3, JavaScript
+Software: Static HTML, CSS, vanilla JavaScript, self-hosted fonts

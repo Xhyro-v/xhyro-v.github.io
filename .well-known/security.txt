@@ -1,0 +1,4 @@
+Contact: mailto:naufal.azhar.dev@gmail.com
+Expires: 2028-12-31T00:00:00.000Z
+Preferred-Languages: en, id
+Canonical: https://xhyro-v.github.io/.well-known/security.txt
