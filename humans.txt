@@ -1,0 +1,16 @@
+/* TEAM */
+	Owner: Naufal Azhar (Xhyro-v)
+	Role: Backend dev
+	Location: Indonesia
+	Work contact: naufal.azhar.dev@gmail.com
+
+/* SITE */
+	Components: HTML, CSS, vanilla JS. No framework, no build step.
+	Fonts: IBM Plex Mono 400/600, self-hosted, SIL Open Font License 1.1
+	Locale: en_US, id_ID
+	Trackers: 0. No cookies, no analytics, no third-party requests.
+
+/* NOTES */
+	This site is a static technical memo. It renders correctly with
+	JavaScript disabled (English content, OS-following theme).
+	Source of truth for all facts: owner-supplied records.

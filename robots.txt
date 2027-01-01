@@ -1,0 +1,8 @@
+# Personal Memo — portfolio of Naufal Azhar
+# 0 trackers, 0 cookies, 0 tracking pixels.
+
+User-agent: *
+Allow: /
+Disallow: /assets/
+
+Sitemap: none

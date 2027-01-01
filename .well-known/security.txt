@@ -1,0 +1,7 @@
+# RFC 9116 security.txt
+# Personal Memo — portfolio of Naufal Azhar
+
+Contact: https://github.com/Xhyro-v
+Expires: 2028-01-01T00:00:00.000Z
+Preferred-Languages: en, id
+Canonical: https://xhyro-v.github.io/.well-known/security.txt

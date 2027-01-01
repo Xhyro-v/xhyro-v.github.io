@@ -1,305 +1,304 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naufal Azhar — End-to-End Product Engineer</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Devicon Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RFC-style personal memo cataloging the projects, stack, verified credentials, and work contact points of Naufal Azhar, backend developer.">
+<meta name="color-scheme" content="light dark">
+<title>Personal Memo — Portfolio of Naufal Azhar</title>
+<!--
+  Personal Memo PM-0001. You are reading the source, which is the point.
+  Try :brew in the command bar. 0 trackers, 0 cookies, 0 third-party requests.
+-->
+<script>
+(function(){
+  var d=document.documentElement,t="light",l="en",q=null;
+  try{
+    q=new URLSearchParams(location.search).get("lang");
+    var st=localStorage.getItem("pm-theme"),sl=localStorage.getItem("pm-lang");
+    if(st==="light"||st==="dark"){t=st}
+    else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){t="dark"}
+    if(q==="en"||q==="id"){l=q}
+    else if(sl==="en"||sl==="id"){l=sl}
+    else{
+      var nl=navigator.languages||[navigator.language||"en"];
+      for(var i=0;i<nl.length;i++){if(/^(id|in)\b/i.test(nl[i])){l="id";break}}
+    }
+  }catch(e){}
+  d.setAttribute("data-theme",t);
+  d.setAttribute("data-lang",l);
+  d.setAttribute("lang",l==="id"?"id":"en");
+})();
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/memo.css">
 </head>
 <body>
+<!-- Anti-FOUC note: data-theme and lang are set before first paint by the script above. -->
+<a class="skip" href="#section-1" data-i18n="skip">Skip to content</a>
+<noscript><div class="wrap"><p class="meta">JavaScript is disabled: the full English document is shown, following your system theme. Language switch, raw views, and keyboard navigation need JavaScript.</p><p class="meta" lang="id">JavaScript nonaktif: dokumen lengkap bahasa Inggris ditampilkan mengikuti tema sistem. Ganti bahasa, tampilan mentah, dan navigasi keyboard membutuhkan JavaScript.</p></div></noscript>
+<div class="wrap">
 
-<div class="site-wrapper">
-    <!-- Top System Header -->
-    <header class="sys-header">
-        <div class="sys-status">
-            <span class="status-dot"></span> SYSTEM_ONLINE // END-TO-END PRODUCT ENGINEER
-        </div>
-        <div class="header-main">
-            <h1 class="brand-name">NAUFAL AZHAR</h1>
-            <p class="brand-tagline">Software Engineering Enthusiast & Systems Builder</p>
-        </div>
-        <div class="header-metrics">
-            <div class="metric-item">
-                <span class="metric-val">03+</span>
-                <span class="metric-lbl">CLI / WEB PROJECTS</span>
-            </div>
-            <div class="metric-item">
-                <span class="metric-val">REST</span>
-                <span class="metric-lbl">API INTEGRATION</span>
-            </div>
-            <div class="metric-item">
-                <span class="metric-val">PY/JS</span>
-                <span class="metric-lbl">CORE STACK</span>
-            </div>
-        </div>
-    </header>
+  <div class="controls" id="controls">
+    <button type="button" id="btnbg1" data-bg="light" aria-pressed="true" data-i18n-attr="aria-label:aria.bgl">bg=light</button>
+    <button type="button" id="btnbg2" data-bg="dark" aria-pressed="false" data-i18n-attr="aria-label:aria.bgd">bg=dark</button>
+    <span class="meta sep">LANG=</span>
+    <button type="button" data-lang="en" aria-pressed="true" data-i18n-attr="aria-label:aria.lange">en_US</button>
+    <button type="button" data-lang="id" aria-pressed="false" data-i18n-attr="aria-label:aria.langi">id_ID</button>
+    <span class="meta sep">view=</span>
+    <button type="button" data-view="rendered" aria-pressed="true" data-i18n-attr="aria-label:aria.viewr" data-i18n="view.rendered">rendered</button>
+    <button type="button" data-view="txt" aria-pressed="false" data-i18n-attr="aria-label:aria.viewt" data-i18n="view.txt">txt</button>
+    <button type="button" data-view="md" aria-pressed="false" data-i18n-attr="aria-label:aria.viewm" data-i18n="view.md">md</button>
+    <button type="button" data-view="json" aria-pressed="false" data-i18n-attr="aria-label:aria.viewj" data-i18n="view.json">json</button>
+    <button type="button" id="btnkeys" aria-pressed="true" data-i18n-attr="aria-label:aria.keys">keys:on</button>
+    <button type="button" id="btncmd" data-i18n-attr="aria-label:aria.cmd">:</button>
+    <input id="cmd" type="text" style="display:none" autocomplete="off" spellcheck="false" data-i18n-attr="aria-label:aria.cline">
+    <div id="filterbox">
+      <span class="meta">/</span>
+      <input id="filter" type="text" autocomplete="off" spellcheck="false" data-i18n-attr="aria-label:aria.filter">
+    </div>
+  </div>
+  <p class="statusline meta" id="status" role="status" aria-live="polite"></p>
 
-    <!-- Monospaced Navigation -->
-    <nav class="sys-nav">
-        <ul>
-            <li><a href="#about"><span class="nav-num">01.</span> ABOUT</a></li>
-            <li><a href="#stack"><span class="nav-num">02.</span> STACK</a></li>
-            <li><a href="#projects"><span class="nav-num">03.</span> PROJECTS</a></li>
-            <li><a href="#certifications"><span class="nav-num">04.</span> CERTIFICATIONS</a></li>
-            <li><a href="#contact"><span class="nav-num">05.</span> CONTACT</a></li>
-        </ul>
+  <header class="head" id="memo-head">
+    <div class="left">
+      <p class="memo-label" data-i18n="head.memo">Personal Memo</p>
+      <h1 data-i18n="head.doc">Portfolio of Naufal Azhar</h1>
+      <p class="meta" data-i18n="head.memoNo">Memo: PM-0001</p>
+      <p class="meta"><span data-i18n="head.category">Category</span>: <span data-i18n="head.category.value">Personal</span></p>
+      <p class="meta"><span data-i18n="head.status">Status</span>: <span data-i18n="head.status.value">Informational</span></p>
+      <p class="meta"><span data-i18n="head.date">Date</span>: 2027-01-01</p>
+    </div>
+    <div class="right idlist">
+      <p class="row"><span class="k meta" data-i18n="head.name">Name</span> <span class="v">Naufal Azhar (Xhyro-v)</span></p>
+      <p class="row"><span class="k meta" data-i18n="head.role">Role</span> <span class="v">Backend dev</span></p>
+      <div class="row"><span class="k meta" data-i18n="head.focus">Focus</span>
+        <span class="v">
+          <span class="block" data-i18n="focus.1">CLI Automation & Utility Tools</span><br>
+          <span data-i18n="focus.2">API Architectures & Documentation</span><br>
+          <span data-i18n="focus.3">Data Tracking & Financial Logic</span>
+        </span>
+      </div>
+      <p class="row"><span class="k meta" data-i18n="head.repo">Repository</span> <span class="v"><a href="https://github.com/Xhyro-v" rel="noopener">github.com/Xhyro-v</a></span></p>
+      <p class="row"><span class="k meta" data-i18n="head.contact">Contact</span> <span class="v"><a href="mailto:naufal.azhar.dev@gmail.com">naufal.azhar.dev@gmail.com</a></span></p>
+      <p class="row"><span class="k meta" data-i18n="head.location">Location</span> <span class="v">Indonesia</span></p>
+    </div>
+  </header>
+
+  <main class="doc" id="doc">
+
+    <nav class="toc rule-top" aria-labelledby="toch">
+      <h2 id="toch" data-i18n="toc.h">Table of Contents</h2>
+      <ol>
+        <li><a href="#section-1" data-i18n="toc.1">1. Projects</a>
+          <ol>
+            <li><a href="#section-1.1">1.1 Desa Kita</a></li>
+            <li><a href="#section-1.2">1.2 Mini Market Insight</a></li>
+            <li><a href="#section-1.3">1.3 Mini School System</a></li>
+          </ol>
+        </li>
+        <li><a href="#section-2" data-i18n="toc.2">2. Stack</a></li>
+        <li><a href="#section-3" data-i18n="toc.3">3. Errata</a></li>
+        <li><a href="#section-4" data-i18n="toc.4">4. Contact</a></li>
+      </ol>
     </nav>
 
-    <!-- Main Grid Content -->
-    <main class="main-grid">
-        <!-- Sidebar Column -->
-        <aside class="sidebar-col">
-            <!-- Profile Card -->
-            <section class="panel-card reveal" id="about">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 01 // IDENTIFIER ]</span>
-                </div>
-                <div class="profile-container">
-                    <div class="profile-frame">
-                        <img src="assets/NaufalAzhar.jpg" alt="Foto Profil Naufal Azhar" class="profile-avatar">
-                    </div>
-                    <div class="profile-meta">
-                        <h2 class="profile-title">Naufal Azhar</h2>
-                        <span class="badge-role">TKJT STUDENT</span>
-                    </div>
-                    <div class="info-list">
-                        <div class="info-item">
-                            <span class="info-key">INSTITUTION</span>
-                            <span class="info-val">SMK Bina Mandiri</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-key">ROLE</span>
-                            <span class="info-val">End-to-End Product Engineer</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-key">LOCATION</span>
-                            <span class="info-val">Indonesia</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
+    <section id="abstract" class="rule-top" aria-labelledby="absh">
+      <h2 id="absh" data-i18n="abstract.h">Abstract</h2>
+      <p data-i18n="abstract.p">Naufal Azhar is a backend developer and TJKT student at SMK Bina Mandiri, Indonesia, building pragmatic software to solve high-friction real-world problems. Current focus areas: CLI automation and utility tools, API architectures and documentation, and data tracking with financial logic. This memo catalogs his projects, stack, verified credentials, and work contact points; visual skill ratings and invented metrics are intentionally omitted.</p>
+    </section>
 
-            <!-- Bio Overview -->
-            <section class="panel-card reveal">
-                <div class="panel-header">
-                    <span class="panel-tag">[ LOG // EXECUTIVE_SUMMARY ]</span>
-                </div>
-                <div class="bio-content">
-                    <p>
-                        Pelajar jurusan TJKT (Teknik Jaringan Komputer dan Telekomunikasi).
-                    <p class="highlight-quote">
-                        "Build pragmatic software to solve high-friction real-world problems."
-                    </p>
-                    <div class="focus-bullets">
-                        <div class="bullet-item"><span class="bullet-prefix">&gt;</span> CLI Automation & Utility Tools</div>
-                        <div class="bullet-item"><span class="bullet-prefix">&gt;</span> API Architectures & Documentation</div>
-                        <div class="bullet-item"><span class="bullet-prefix">&gt;</span> Data Tracking & Financial Logic</div>
-                    </div>
-                </div>
-            </section>
+    <section id="section-1" class="rule-top" aria-labelledby="s1h">
+      <h2 id="s1h" data-i18n="s1.h">1. Projects</h2>
+      <p class="meta" data-i18n="s1.note">Fields marked {{LIKE_THIS}} are placeholders: the source records do not contain that information. Nothing is inferred.</p>
 
-            <!-- Social Links Panel -->
-            <section class="panel-card reveal">
-                <div class="panel-header">
-                    <span class="panel-tag">[ CONNECT // NETWORK ]</span>
-                </div>
-                <div class="link-grid">
-                    <a href="https://github.com/Xhyro-v" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <i class="devicon-github-original"></i>
-                        <span>GitHub</span>
-                        <span class="arrow">&rarr;</span>
-                    </a>
-                    <a href="https://linkedin.com/in/Naufal Azhar" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <i class="devicon-linkedin-plain"></i>
-                        <span>LinkedIn</span>
-                        <span class="arrow">&rarr;</span>
-                    </a>
-                    <a href="https://www.dicoding.com/users/naufal_azhar1231" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <span class="icon-text">DC</span>
-                        <span>Dicoding Profile</span>
-                        <span class="arrow">&rarr;</span>
-                    </a>
-                </div>
-            </section>
-        </aside>
+      <article class="entry" id="section-1.1" data-search="1.1 desa kita web application fastapi citizen reporting fastapi python sqlite html css">
+        <h3>1.1 Desa Kita <span class="cat meta">[WEB APPLICATION / FASTAPI]</span></h3>
+        <dl>
+          <dt class="meta" data-i18n="adr.status">Status</dt><dd class="ph" data-i18n="proj.1.status">{{PROJECT_1_STATUS}}</dd>
+          <dt class="meta" data-i18n="adr.problem">Problem</dt><dd class="ph" data-i18n="proj.1.problem">{{PROJECT_1_PROBLEM_EN}}</dd>
+          <dt class="meta" data-i18n="adr.constraints">Constraints</dt><dd class="ph" data-i18n="proj.1.constraints">{{PROJECT_1_CONSTRAINTS_EN}}</dd>
+          <dt class="meta" data-i18n="adr.bottleneck">Bottleneck</dt><dd class="ph" data-i18n="proj.1.bottleneck">{{PROJECT_1_BOTTLENECK_EN}}</dd>
+          <dt class="meta" data-i18n="adr.decision">Decision</dt><dd data-i18n="proj.1.decision">A simple citizen reporting web application built using FastAPI for seamless civic communication.</dd>
+          <dt class="meta" data-i18n="adr.tradeoffs">Trade-offs</dt><dd class="ph" data-i18n="proj.1.tradeoffs">{{PROJECT_1_TRADEOFFS_EN}}</dd>
+          <dt class="meta" data-i18n="adr.features">Features</dt>
+          <dd><ul data-i18n-list="proj.1.features">
+            <li>Authentication (login/registration)</li>
+            <li>Role management (Admin/User)</li>
+            <li>Public announcements & multi dashboard</li>
+            <li>Report system, management and status tracking</li>
+          </ul></dd>
+          <dt class="meta" data-i18n="adr.repository">Repository</dt><dd><a href="https://github.com/Xhyro-v/Desa-Kita.git" rel="noopener">https://github.com/Xhyro-v/Desa-Kita.git</a></dd>
+        </dl>
+        <p class="tags meta"><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">HTML/CSS</span></p>
+        <figure tabindex="0" aria-labelledby="fig1">
+          <pre aria-hidden="true">┌──────────────┐        ┌──────────────┐        ┌──────────────┐
+│  HTML / CSS  │──HTTP──▶│    FastAPI   │───SQL──▶│    SQLite    │
+│   (client)   │        │   (Python)   │        │   (storage)  │
+└──────────────┘        └──────────────┘        └──────────────┘</pre>
+          <figcaption class="meta" id="fig1" data-i18n="proj.1.fig">Figure 1. Components referenced by the Desa Kita source tags.</figcaption>
+        </figure>
+      </article>
 
-        <!-- Main Content Column -->
-        <div class="content-col">
-            
-            <!-- Tech Stack Section -->
-            <section class="panel-card reveal" id="stack">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 02 // TECHNICAL_STACK ]</span>
-                    <h2 class="section-heading">ENGINEERING TOOLKIT</h2>
-                </div>
-                <div class="tech-grid">
-                    <div class="tech-card"><i class="devicon-python-plain"></i><span>Python</span></div>
-                    <div class="tech-card"><i class="devicon-fastapi-plain"></i><span>FastAPI</span></div>
-                    <div class="tech-card"><i class="devicon-javascript-plain"></i><span>JavaScript</span></div>
-                    <div class="tech-card"><i class="devicon-html5-plain"></i><span>HTML5</span></div>
-                    <div class="tech-card"><i class="devicon-css3-plain"></i><span>CSS3</span></div>
-                    <div class="tech-card"><i class="devicon-sqlite-plain"></i><span>SQLite</span></div>
-                    <div class="tech-card"><i class="devicon-postgresql-plain"></i><span>PostgreSQL</span></div>
-                    <div class="tech-card"><i class="devicon-git-plain"></i><span>Git</span></div>
-                    <div class="tech-card"><i class="devicon-github-original"></i><span>GitHub</span></div>
-                    <div class="tech-card"><i class="devicon-railway-plain"></i><span>Railway</span></div>
-                    <div class="tech-card"><i class="devicon-netlify-plain"></i><span>Netlify</span></div>
-                </div>
-            </section>
+      <article class="entry" id="section-1.2" data-search="1.2 mini market insight cli utility finance python cli jwt rest api crypto">
+        <h3>1.2 Mini Market Insight <span class="cat meta">[CLI UTILITY / FINANCE]</span></h3>
+        <dl>
+          <dt class="meta" data-i18n="adr.status">Status</dt><dd class="ph" data-i18n="proj.2.status">{{PROJECT_2_STATUS}}</dd>
+          <dt class="meta" data-i18n="adr.problem">Problem</dt><dd class="ph" data-i18n="proj.2.problem">{{PROJECT_2_PROBLEM_EN}}</dd>
+          <dt class="meta" data-i18n="adr.constraints">Constraints</dt><dd class="ph" data-i18n="proj.2.constraints">{{PROJECT_2_CONSTRAINTS_EN}}</dd>
+          <dt class="meta" data-i18n="adr.bottleneck">Bottleneck</dt><dd class="ph" data-i18n="proj.2.bottleneck">{{PROJECT_2_BOTTLENECK_EN}}</dd>
+          <dt class="meta" data-i18n="adr.decision">Decision</dt><dd data-i18n="proj.2.decision">CLI based application tracking market application built with Python for real-time analysis.</dd>
+          <dt class="meta" data-i18n="adr.tradeoffs">Trade-offs</dt><dd class="ph" data-i18n="proj.2.tradeoffs">{{PROJECT_2_TRADEOFFS_EN}}</dd>
+          <dt class="meta" data-i18n="adr.features">Features</dt>
+          <dd><ul data-i18n-list="proj.2.features">
+            <li>JWT authentication integration</li>
+            <li>Personalized watchlist system</li>
+            <li>Real-time crypto market price tracking</li>
+            <li>Decision support based on user buy averages</li>
+          </ul></dd>
+          <dt class="meta" data-i18n="adr.repository">Repository</dt><dd><a href="https://github.com/Xhyro-v/Mini-Market-Insight" rel="noopener">https://github.com/Xhyro-v/Mini-Market-Insight</a></dd>
+        </dl>
+        <p class="tags meta"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">JWT</span><span class="tag">Rest API</span></p>
+        <figure tabindex="0" aria-labelledby="fig2">
+          <pre aria-hidden="true">┌──────────────┐         ┌──────────────┐         ┌──────────────┐
+│  Python CLI  │──auth──▶│     JWT      │──calls─▶│   Rest API   │
+│   (client)   │         │   (token)    │         │   (market)   │
+└──────────────┘         └──────────────┘         └──────────────┘</pre>
+          <figcaption class="meta" id="fig2" data-i18n="proj.2.fig">Figure 2. Components referenced by the Mini Market Insight source tags.</figcaption>
+        </figure>
+      </article>
 
-            <!-- Projects Section -->
-            <section class="panel-card reveal" id="projects">
-                <div class="panel-header flex-between">
-                    <div>
-                        <span class="panel-tag">[ 03 // REPOSITORIES ]</span>
-                        <h2 class="section-heading">FEATURED PROJECTS</h2>
-                    </div>
-                    <button id="btn-add-project" class="btn-action">+ ADD PROJECT</button>
-                </div>
+      <article class="entry" id="section-1.3" data-search="1.3 mini school system cli system education python cli data logic grading nisn">
+        <h3>1.3 Mini School System <span class="cat meta">[CLI SYSTEM / EDUCATION]</span></h3>
+        <dl>
+          <dt class="meta" data-i18n="adr.status">Status</dt><dd class="ph" data-i18n="proj.3.status">{{PROJECT_3_STATUS}}</dd>
+          <dt class="meta" data-i18n="adr.problem">Problem</dt><dd class="ph" data-i18n="proj.3.problem">{{PROJECT_3_PROBLEM_EN}}</dd>
+          <dt class="meta" data-i18n="adr.constraints">Constraints</dt><dd class="ph" data-i18n="proj.3.constraints">{{PROJECT_3_CONSTRAINTS_EN}}</dd>
+          <dt class="meta" data-i18n="adr.bottleneck">Bottleneck</dt><dd class="ph" data-i18n="proj.3.bottleneck">{{PROJECT_3_BOTTLENECK_EN}}</dd>
+          <dt class="meta" data-i18n="adr.decision">Decision</dt><dd data-i18n="proj.3.decision">CLI based application providing mini school system management and grading logic.</dd>
+          <dt class="meta" data-i18n="adr.tradeoffs">Trade-offs</dt><dd class="ph" data-i18n="proj.3.tradeoffs">{{PROJECT_3_TRADEOFFS_EN}}</dd>
+          <dt class="meta" data-i18n="adr.features">Features</dt>
+          <dd><ul data-i18n-list="proj.3.features">
+            <li>Add student details (name, age, gender, NISN, class)</li>
+            <li>Grade assignment system using NISN as unique identifier</li>
+            <li>Automated student GPA/average calculation</li>
+          </ul></dd>
+          <dt class="meta" data-i18n="adr.repository">Repository</dt><dd><a href="https://github.com/Xhyro-v/School-System-cli" rel="noopener">https://github.com/Xhyro-v/School-System-cli</a></dd>
+        </dl>
+        <p class="tags meta"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">Data Logic</span></p>
+        <figure tabindex="0" aria-labelledby="fig3">
+          <pre aria-hidden="true">┌──────────────┐         ┌──────────────┐
+│  Python CLI  │───────▶ │  Data Logic  │
+│   (client)   │         │ (grading)    │
+└──────────────┘         └──────────────┘</pre>
+          <figcaption class="meta" id="fig3" data-i18n="proj.3.fig">Figure 3. Components referenced by the Mini School System source tags.</figcaption>
+        </figure>
+      </article>
+    </section>
 
-                <!-- Container tempat project dimuat secara dinamis -->
-                <div id="project-container" class="project-grid"></div>
-            </section>
+    <section id="section-2" class="rule-top" aria-labelledby="s2h">
+      <h2 id="s2h" data-i18n="s2.h">2. Stack</h2>
+      <p class="meta" data-i18n="s2.note">Names, order, and grouping follow the owner's records. Skill ratings, bars, and percentages are not shown; they do not exist in the source.</p>
+      <div class="grp" data-search="languages python javascript">
+        <h3 data-i18n="grp.languages">Languages</h3>
+        <ul><li>Python</li><li>JavaScript</li></ul>
+      </div>
+      <div class="grp" data-search="framework fastapi">
+        <h3 data-i18n="grp.framework">Framework</h3>
+        <ul><li>FastAPI</li></ul>
+      </div>
+      <div class="grp" data-search="markup styling html5 css3">
+        <h3 data-i18n="grp.markup">Markup & Styling</h3>
+        <ul><li>HTML5</li><li>CSS3</li></ul>
+      </div>
+      <div class="grp" data-search="storage sqlite postgresql">
+        <h3 data-i18n="grp.storage">Storage</h3>
+        <ul><li>SQLite</li><li>PostgreSQL</li></ul>
+      </div>
+      <div class="grp" data-search="tooling git github">
+        <h3 data-i18n="grp.tooling">Tooling</h3>
+        <ul><li>Git</li><li>GitHub</li></ul>
+      </div>
+      <div class="grp" data-search="deployment railway netlify">
+        <h3 data-i18n="grp.deployment">Deployment</h3>
+        <ul><li>Railway</li><li>Netlify</li></ul>
+      </div>
+    </section>
 
-            <!-- Certifications Section -->
-            <section class="panel-card reveal" id="certifications">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 04 // CERTIFICATIONS ]</span>
-                    <h2 class="section-heading">VERIFIED CREDENTIALS</h2>
-                </div>
-                <div class="cert-grid">
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Course-Web-Dicoding-0.png" alt="Sertifikat Web Dicoding" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">DICODING ACADEMY • 2026</span>
-                            <h3 class="cert-title">Web Development</h3>
-                            <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
-                        </div>
-                    </div>
+    <section id="section-3" class="rule-top" aria-labelledby="s3h">
+      <h2 id="s3h" data-i18n="s3.h">3. Errata</h2>
+      <h3 id="section-3.1" data-i18n="s3.1h">3.1 Known Issues</h3>
+      <ul class="errlist meta">
+        <li><span class="id">E-1</span><span data-i18n="err.1">The LinkedIn contact URI recorded in the source was malformed (contained a space). Corrected to the owner-confirmed URL on 2027-01-01; see Contact.</span></li>
+        <li><span class="id">E-2</span><span data-i18n="err.2">The JavaScript Fundamental credential links to the same verification URL as the Web Development credential (NVP7NG40OZR0). Kept as-is pending a corrected URL.</span></li>
+        <li><span class="id">E-3</span><span class="ph" data-i18n="err.limits">Known technical limitations: {{ERRATA_LIMITS_EN}}</span></li>
+      </ul>
+      <h3 id="section-3.2" data-i18n="s3.2h">3.2 Changelog</h3>
+      <ul class="errlist meta">
+        <li><span class="id">C-1</span><span data-i18n="chg.1">2027-01-01 — Site rebuilt as a static technical memo (Personal Memo PM-0001): two-column document header, numbered sections, box-drawing diagrams.</span></li>
+        <li><span class="id">C-2</span><span data-i18n="chg.2">2027-01-01 — Removed from the previous version: profile photo, viewer-side 'Add Project' modal (localStorage), scroll-reveal animation, third-party font and icon CDNs (Google Fonts, Devicon).</span></li>
+        <li><span class="id">C-3</span><span data-i18n="chg.3">2027-01-01 — Role label set to 'Backend dev' by owner decision; the source previously stated 'End-to-End Product Engineer'.</span></li>
+        <li><span class="id">C-4</span><span data-i18n="chg.4">2027-01-01 — LinkedIn contact URI corrected per owner decision to https://www.linkedin.com/in/naufal-azhar-839149313 (resolves E-1).</span></li>
+      </ul>
+      <h3 id="section-3.3" data-i18n="s3.3h">3.3 Design Principles</h3>
+      <ul class="errlist meta">
+        <li><span class="id">P-1</span><span data-i18n="prn.1">"Build pragmatic software to solve high-friction real-world problems." — working principle, quoted verbatim from source.</span></li>
+      </ul>
+      <h3 id="section-3.4" data-i18n="s3.4h">3.4 Credentials</h3>
+      <ul class="cred">
+        <li><span class="tl">Web Development</span> — Dicoding Academy, 2026. <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" rel="noopener" class="lnk" data-i18n="cred.verify">verify</a> · <a href="assets/Course-Web-Dicoding-0.png" class="lnk" data-i18n="cred.img">certificate image</a></li>
+        <li><span class="tl">Python Fundamental</span> — Dicoding Academy, 2025. <a href="https://www.dicoding.com/certificates/2VX35Q0O3PYQ" rel="noopener" class="lnk" data-i18n="cred.verify">verify</a> · <a href="assets/Course-Python-Dicoding-0.png" class="lnk" data-i18n="cred.img">certificate image</a></li>
+        <li><span class="tl">Python Developer</span> — SoloLearn, 2025. <a href="https://api2.sololearn.com/v2/certificates/CC-77NHTE87/image/png?t=639042397936649110" rel="noopener" class="lnk" data-i18n="cred.verify">verify</a> · <a href="assets/Sololearn-Naufal.png" class="lnk" data-i18n="cred.img">certificate image</a></li>
+        <li><span class="tl">JavaScript Fundamental</span> — Dicoding Academy, 2026. <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" rel="noopener" class="lnk" data-i18n="cred.verify">verify</a> · <a href="assets/Course-JavaScript-Dicoding.png" class="lnk" data-i18n="cred.img">certificate image</a></li>
+      </ul>
+    </section>
 
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Course-Python-Dicoding-0.png" alt="Sertifikat Python Dicoding" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">DICODING ACADEMY • 2025</span>
-                            <h3 class="cert-title">Python Fundamental</h3>
-                            <a href="https://www.dicoding.com/certificates/2VX35Q0O3PYQ" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
-                        </div>
-                    </div>
+    <section id="section-4" class="rule-top" aria-labelledby="s4h">
+      <h2 id="s4h" data-i18n="s4.h">4. Contact</h2>
+      <p data-i18n="s4.p">Open to project collaboration, system development, and software & network engineering discussion.</p>
+      <ul class="clist">
+        <li><span class="k meta" data-i18n="ct.email">Email</span> <a href="mailto:naufal.azhar.dev@gmail.com">naufal.azhar.dev@gmail.com</a></li>
+        <li><span class="k meta" data-i18n="ct.whatsapp">WhatsApp</span> <a href="https://wa.me/6283867884439" rel="noopener">+62 838-6788-4439</a></li>
+        <li><span class="k meta" data-i18n="ct.github">GitHub</span> <a href="https://github.com/Xhyro-v" rel="noopener">github.com/Xhyro-v</a></li>
+        <li><span class="k meta" data-i18n="ct.linkedin">LinkedIn</span> <a href="https://www.linkedin.com/in/naufal-azhar-839149313" rel="noopener">linkedin.com/in/naufal-azhar-839149313</a></li>
+        <li><span class="k meta" data-i18n="ct.dicoding">Dicoding Profile</span> <a href="https://www.dicoding.com/users/naufal_azhar1231" rel="noopener">dicoding.com/users/naufal_azhar1231</a></li>
+      </ul>
+    </section>
 
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Sololearn-Naufal.png" alt="Sertifikat Python SoloLearn" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">SOLOLEARN • 2025</span>
-                            <h3 class="cert-title">Python Developer</h3>
-                            <a href="https://api2.sololearn.com/v2/certificates/CC-77NHTE87/image/png?t=639042397936649110" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
-                        </div>
-                    </div>
-    
-                    <div class="cert-card">
-                        <div class="cert-media">
-                            <img src="assets/Course-JavaScript-Dicoding.png" alt="Sertifikat JavaScript Dicoding" class="cert-img">
-                        </div>
-                        <div class="cert-details">
-                            <span class="cert-issuer">DICODING ACADEMY • 2026</span>
-                            <h3 class="cert-title">JavaScript Fundamental</h3>
-                            <a href="https://www.dicoding.com/certificates/NVP7NG40OZR0" target="_blank" rel="noopener noreferrer" class="btn-link">Verify Certificate &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
+  </main>
 
-            <!-- Contact Section -->
-            <section class="panel-card reveal" id="contact">
-                <div class="panel-header">
-                    <span class="panel-tag">[ 05 // TRANSMISSION ]</span>
-                    <h2 class="section-heading">DIRECT CONTACT</h2>
-                </div>
-                <p class="contact-desc">Terbuka untuk kolaborasi project, pengembangan sistem, maupun diskusi software & network engineering.</p>
-                <div class="contact-grid">
-                    <a href="mailto:naufal.azhar.dev@gmail.com?subject=Kerja%20Sama&body=Halo%20saya%20tertarik%20menjalin%20kerja%20sama%20dengan%20anda" class="contact-card">
-                        <div class="contact-info">
-                            <span class="contact-lbl">EMAIL</span>
-                            <span class="contact-val">naufal.azhar.dev@gmail.com</span>
-                        </div>
-                        <span class="btn-icon">&rarr;</span>
-                    </a>
-                    <a href="https://wa.me/6283867884439?text=Halo%20saya%20tertarik%20menjalin%20kerja%20sama%20dengan%20anda" target="_blank" rel="noopener noreferrer" class="contact-card">
-                        <div class="contact-info">
-                            <span class="contact-lbl">WHATSAPP</span>
-                            <span class="contact-val">+62 838-6788-4439</span>
-                        </div>
-                        <span class="btn-icon">&rarr;</span>
-                    </a>
-                </div>
-            </section>
+  <div id="rawview" style="display:none"><pre id="rawpre" tabindex="0" aria-label="raw view"></pre></div>
 
-        </div>
-    </main>
-
-    <!-- Modal Form Tambah Project Baru -->
-    <div id="project-modal" class="modal-backdrop hidden">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3>[ ADD NEW PROJECT ]</h3>
-                <button id="close-modal" class="btn-close">&times;</button>
-            </div>
-            <form id="project-form" class="modal-form">
-                <div class="form-group">
-                    <label>Judul Project</label>
-                    <input type="text" id="p-title" placeholder="Nama Project..." required>
-                </div>
-                <div class="form-group">
-                    <label>Kategori / Type</label>
-                    <input type="text" id="p-category" placeholder="Contoh: WEB APP / FASTAPI" required>
-                </div>
-                <div class="form-group">
-                    <label>Deskripsi Singkat</label>
-                    <textarea id="p-desc" placeholder="Penjelasan singkat solusi..." required></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Fitur Utama (Pisahkan dengan koma)</label>
-                    <input type="text" id="p-features" placeholder="Auth JWT, Multi Role Dashboard, Realtime Tracking">
-                </div>
-                <div class="form-group">
-                    <label>Tech Stack Tags (Pisahkan dengan koma)</label>
-                    <input type="text" id="p-tags" placeholder="Python, SQLite, JavaScript">
-                </div>
-                <div class="form-group">
-                    <label>Link Repository GitHub / Demo</label>
-                    <input type="url" id="p-link" placeholder="https://github.com/..." required>
-                </div>
-                <div class="modal-actions">
-                    <button type="button" id="btn-cancel" class="btn-secondary">Batal</button>
-                    <button type="submit" class="btn-primary">Simpan Project</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="sys-footer">
-        <div class="footer-inner">
-            <span>&copy; NAUFAL AZHAR — ALL SYSTEM RIGHTS RESERVED</span>
-            <span class="foot-tech">ENGINEERED WITH HTML / CSS / JS</span>
-        </div>
-    </footer>
+  <footer class="meta">
+    <!-- End of memo. The footer line is machine-written; read it like a log entry. -->
+    <p id="footline">build=1.0.0 commit=pending 2027-01-01T02:15:00+07:00 | theme=light locale=en_US | 0 trackers, 0 cookies, 0 tracking pixels.</p>
+  </footer>
 </div>
 
-<script src="JS/main.js"></script>
+<div id="help" style="display:none" role="dialog" aria-modal="false" aria-labelledby="helph" aria-hidden="true">
+  <div class="box">
+    <button type="button" id="helpclose" data-i18n="help.close">close</button>
+    <h2 id="helph" data-i18n="help.h">Keyboard & commands</h2>
+    <ul class="meta" data-i18n-list="help.keys">
+      <li>j / k — next / previous section or entry</li>
+      <li>gg / G — top / bottom of the document</li>
+      <li>/ — filter Projects and Stack; Esc resets</li>
+      <li>? — this help</li>
+      <li>: — command bar</li>
+    </ul>
+    <ul class="meta cl" data-i18n-list="help.cmd">
+      <li>:set bg=dark | :set bg=light — theme</li>
+      <li>:lang en | :lang id — language</li>
+      <li>:set keys | :set nokeys — keyboard navigation on/off</li>
+      <li>:help — this help</li>
+      <li>:q! — close overlays and reset; the browser tab stays open</li>
+      <li>:brew — brew</li>
+    </ul>
+  </div>
+</div>
+
+<script src="js/data.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/memo.js" defer></script>
 </body>
 </html>
